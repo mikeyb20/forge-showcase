@@ -20,4 +20,4 @@ Each link was a reasonable choice alone: inline streaming for media, `?token=` s
 
 ## What changed
 - A full audit runs before going public, with a route sweep that calls every route as a guest and as a second member, and parser fuzzing (`tests/security/`, `server/fuzz/`). Both are re-run before Gate B.
-- The findings and their fix PRs are kept in [`../security/audit-2026-12.md`](../security/audit-2026-12.md); the threat model is in [`../../SECURITY.md`](../../SECURITY.md).
+- The findings and their fix PRs are kept in `../security/audit-2026-12.md`; the threat model is in [`../../SECURITY.md`](../../SECURITY.md).

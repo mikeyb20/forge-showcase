@@ -2,7 +2,7 @@
 
 Write-ups of things that broke, or nearly did, and what changed because of them. Blameless: the question is what let it happen, not who. Each ends with actions that are tracked to a PR or a rule.
 
-Write one when a deploy breaks a feature for users, a security hole is found, or the same kind of mistake happens twice. Short rows for smaller failures go in [`../fixes/attempts.md`](../fixes/attempts.md).
+Write one when a deploy breaks a feature for users, a security hole is found, or the same kind of mistake happens twice. Short rows for smaller failures go in `../fixes/attempts.md`.
 
 | Date | What | Severity |
 |---|---|---|

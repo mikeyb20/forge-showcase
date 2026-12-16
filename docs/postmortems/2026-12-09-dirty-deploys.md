@@ -15,4 +15,4 @@ Severity: low (no user impact seen). Deploys of 9b7f3a5 (2026-12-09) and adeaa1a
 - 2026-12-12: the 80dfd93 deploy ran from a clean tree; fix-list item 12 closed.
 
 ## What changed
-- `fixes/attempts.md` A-09; the deploy steps in [`../operations.md`](../operations.md).
+- `fixes/attempts.md` A-09; the deploy steps in `../operations.md`.

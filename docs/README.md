@@ -1,6 +1,6 @@
 # Docs index
 
-Which doc to open for what. "Live" docs are kept current; "record" docs describe something finished and are not updated; anything retired is in [`archive/`](archive/README.md).
+Which doc to open for what. "Live" docs are kept current; "record" docs describe something finished and are not updated; anything retired is in `archive/`.
 
 ## Start here
 
@@ -18,9 +18,7 @@ Which doc to open for what. "Live" docs are kept current; "record" docs describe
 |---|---|---|
 | [`decisions.md`](decisions.md) | Every decision, append-only (D-01 onward) | Live |
 | [`adr/`](adr/README.md) | The five decisions that shape the codebase, with the options that lost | Live |
-| [`fixes/`](fixes/README.md) | Open list, shipped fixes by month, failed attempts | Live |
 | [`postmortems/`](postmortems/README.md) | What broke, why, what changed | Record |
-| [`../CHANGELOG.md`](../CHANGELOG.md) | Each deployed version | Live |
 | [`debt.md`](debt.md) | Logged code debt | Live |
 | [`spec/`](spec/) | Hub v2 and Phase 6 spec: F, AC, M, Q IDs that tests name | Record (released 2026-12-08) |
 | [`benchmarks/`](benchmarks/) | Performance runs and baselines | Record |
@@ -48,18 +46,13 @@ Which doc to open for what. "Live" docs are kept current; "record" docs describe
 | [`error_handling.md`](error_handling.md) | How errors flow from services to screens | Live |
 | [`server_config.md`](server_config.md) | Every config key | Live |
 | [`ui_design_guide.md`](ui_design_guide.md) | Tokens, layout rules, components | Live |
-| [`assistant.md`](assistant.md), [`assistant-eval.md`](assistant-eval.md), [`claude-access.md`](claude-access.md) | Assistant skills and routing, model eval, API tokens for Claude | Live |
+| [`assistant.md`](assistant.md), [`assistant-eval.md`](assistant-eval.md), `claude-access.md` | Assistant skills and routing, model eval, API tokens for Claude | Live |
 | [`games.md`](games.md) | Game demos: builds, serving, setup | Live |
-| [`offline.md`](offline.md), [`storage-layout.md`](storage-layout.md) | Offline library and drive layout | Live |
+| [`offline.md`](offline.md), `storage-layout.md` | Offline library and drive layout | Live |
 | [`library_evaluation.md`](library_evaluation.md) | Build vs library choices for dependencies | Record |
 
 ## Running it
 
 | Doc | What | Kind |
 |---|---|---|
-| [`operations.md`](operations.md) | One-page index: deploy, rollback, backups, health, isolation | Live |
-| [`hosting-homebox.md`](hosting-homebox.md) | Full paste blocks for homebox (H0-H10) | Live |
-| [`backups.md`](backups.md) | Backup design and restore runbook | Live |
-| [`incident.md`](incident.md) | Bad-day runbook for public Forge | Live |
-| [`../SECURITY.md`](../SECURITY.md), [`security/`](security/) | Threat model, audit findings and fixes | Live |
-| [`demo-dry-run.md`](demo-dry-run.md) | 15-minute demo rehearsal | Live |
+| [`../SECURITY.md`](../SECURITY.md), `security/` | Threat model, audit findings and fixes | Live |

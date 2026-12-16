@@ -34,13 +34,13 @@ nlohmann/json wins. The API is natural (`json j; j["key"] = "value";`), it's hea
 
 **Integration:** Already in the bootstrap CMakeLists.txt via FetchContent.
 
-> **See also:** [archive/phase0_bootstrap.md](archive/phase0_bootstrap.md) for the CMakeLists.txt FetchContent setup that pulls in nlohmann/json.
+> **See also:** archive/phase0_bootstrap.md for the CMakeLists.txt FetchContent setup that pulls in nlohmann/json.
 
 ---
 
 ### HTTP Parsing
 
-> **See also:** [archive/learning_roadmap.md](archive/learning_roadmap.md) Phase 2 for HTTP study prerequisites, and [overview.md](overview.md) HTTP Parser component description.
+> **See also:** archive/learning_roadmap.md Phase 2 for HTTP study prerequisites, and [overview.md](overview.md) HTTP Parser component description.
 
 **Decision: Build your own**
 
@@ -52,7 +52,7 @@ Build incrementally. Start with request line + headers + Content-Length body. Ad
 
 ### WebSocket Framing
 
-> **See also:** [websocket_protocol.md](websocket_protocol.md) for the full protocol spec, and [archive/learning_roadmap.md](archive/learning_roadmap.md) Phase 9 for WebSocket study prerequisites.
+> **See also:** [websocket_protocol.md](websocket_protocol.md) for the full protocol spec, and archive/learning_roadmap.md Phase 9 for WebSocket study prerequisites.
 
 **Decision: Build your own**
 
@@ -64,7 +64,7 @@ Same reasoning as HTTP parsing. WebSocket frame parsing is compact (~200 lines f
 
 ### PostgreSQL Client
 
-> **See also:** [archive/learning_roadmap.md](archive/learning_roadmap.md) Phase 4 for database study prerequisites, and [archive/phase0_bootstrap.md](archive/phase0_bootstrap.md) for PostgreSQL setup and initial schema.
+> **See also:** archive/learning_roadmap.md Phase 4 for database study prerequisites, and archive/phase0_bootstrap.md for PostgreSQL setup and initial schema.
 
 **Decision: Use libpq**
 
@@ -81,7 +81,7 @@ libpq is the right choice. Wrapping it in a C++ `Database` class with RAII (auto
 
 ### Password Hashing
 
-> **See also:** [archive/architectural_concerns.md](archive/architectural_concerns.md) for password storage security requirements and Argon2id parameter recommendations.
+> **See also:** archive/architectural_concerns.md for password storage security requirements and Argon2id parameter recommendations.
 
 **Decision: Use libsodium (for Argon2id)**
 
@@ -294,7 +294,7 @@ System stats sparklines are simple line charts. A custom `<canvas>` sparkline is
 
 ---
 
-> **See also:** [archive/phase0_bootstrap.md](archive/phase0_bootstrap.md) for installation of these dependencies, and [overview.md](overview.md) Dependencies section for how they fit into the architecture.
+> **See also:** archive/phase0_bootstrap.md for installation of these dependencies, and [overview.md](overview.md) Dependencies section for how they fit into the architecture.
 
 ## Summary Table
 
@@ -338,6 +338,3 @@ System stats sparklines are simple line charts. A custom `<canvas>` sparkline is
 | Document | Relationship |
 |---|---|
 | [overview.md](overview.md) | Dependencies section lists these libraries; Technology Stack context |
-| [archive/phase0_bootstrap.md](archive/phase0_bootstrap.md) | CMakeLists.txt and system dep install implement these decisions |
-| [archive/learning_roadmap.md](archive/learning_roadmap.md) | Library choices determine study topics per phase |
-| [archive/architectural_concerns.md](archive/architectural_concerns.md) | Dependency security (3.7) and performance constraints |

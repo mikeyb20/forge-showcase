@@ -1,6 +1,6 @@
 # Custom HTTP Server & Personal Web Platform
 
-> **Status snapshot (2026-05-31): the platform is built, shipped to mobile, and LIVE.** Server + web complete; tests green at **680 cases / 2643 assertions** (JS: SDK 304, sdk-react 52, frontend 36, mobile 244; baseline re-verified 2026-08-23 — see [`regression-test-2026-08-23.md`](archive/regression-test-2026-08-23.md)). 122 REST endpoints + WebSocket. The React Native app (Expo SDK 54) is feature-complete for onboarding, auth, chat, files, music, notifications, push, **and Settings/Profile**, verified on a real device (Samsung Galaxy A54). Recent tracks, all merged to `main`: **Track 1** — mobile music UX + audio engine migrated from `react-native-track-player` to **`expo-audio`** (RN 0.81 New-Arch compat); **Track 2** — mobile Settings/Profile; **Track 3** — deployment hardening (CLI/env config path, `${VAR}` interpolation, X-Forwarded-For/Proto, first-admin bootstrap) + a **Docker Compose** stack. **Forge is now deployed and reachable over the internet via Tailscale** (`tailscale serve` HTTPS → the Compose stack), with real data. **Track 4** (superapp + shared design system) is next — see [`roadmap-track-4-superapp.md`](archive/roadmap-track-4-superapp.md). Deployment runbook: [`../deploy/README.md`](../deploy/README.md). Post-implementation improvements: [`improvement_plan.md`](debt.md).
+> **Status snapshot (2026-05-31): the platform is built, shipped to mobile, and LIVE.** Server + web complete; tests green at **680 cases / 2643 assertions** (JS: SDK 304, sdk-react 52, frontend 36, mobile 244; baseline re-verified 2026-08-23 — see `regression-test-2026-08-23.md`). 122 REST endpoints + WebSocket. The React Native app (Expo SDK 54) is feature-complete for onboarding, auth, chat, files, music, notifications, push, **and Settings/Profile**, verified on a real device (Samsung Galaxy A54). Recent tracks, all merged to `main`: **Track 1** — mobile music UX + audio engine migrated from `react-native-track-player` to **`expo-audio`** (RN 0.81 New-Arch compat); **Track 2** — mobile Settings/Profile; **Track 3** — deployment hardening (CLI/env config path, `${VAR}` interpolation, X-Forwarded-For/Proto, first-admin bootstrap) + a **Docker Compose** stack. **Forge is now deployed and reachable over the internet via Tailscale** (`tailscale serve` HTTPS → the Compose stack), with real data. **Track 4** (superapp + shared design system) is next — see `roadmap-track-4-superapp.md`. Deployment runbook: [`../deploy/README.md`](../deploy/README.md). Post-implementation improvements: [`improvement_plan.md`](debt.md).
 >
 > Canonical API reference: [`api_reference.md`](api_reference.md). Canonical config reference: [`server_config.md`](server_config.md).
 
@@ -354,7 +354,7 @@ Built and merged fix-list items (PRs 111 to 117: Library links and script switch
 
 ---
 
-> **See also:** [archive/phase0_bootstrap.md](archive/phase0_bootstrap.md) for the full SQL migration implementing this schema, and [archive/architectural_concerns.md](archive/architectural_concerns.md) for schema-related concerns (storage quotas, full-text search columns).
+> **See also:** archive/phase0_bootstrap.md for the full SQL migration implementing this schema, and archive/architectural_concerns.md for schema-related concerns (storage quotas, full-text search columns).
 
 ## Database Schema (PostgreSQL)
 
@@ -502,7 +502,7 @@ Public:
   GET    /u/:username              — Public portfolio page (serves SPA)
 ```
 
-> **See also:** [archive/api_specification.md](archive/api_specification.md) for the full REST API specification with request/response schemas and error codes.
+> **See also:** archive/api_specification.md for the full REST API specification with request/response schemas and error codes.
 
 ### WebSocket Protocol
 
@@ -528,7 +528,7 @@ Single WebSocket connection per client at `/ws`, authenticated via JWT in initia
 
 ---
 
-> **See also:** [archive/learning_roadmap.md](archive/learning_roadmap.md) for study prerequisites mapped to each phase below.
+> **See also:** archive/learning_roadmap.md for study prerequisites mapped to each phase below.
 
 ## Phase Breakdown
 
@@ -787,7 +787,7 @@ Single WebSocket connection per client at `/ws`, authenticated via JWT in initia
 
 ---
 
-> **See also:** [archive/architectural_concerns.md](archive/architectural_concerns.md) for logging, monitoring, and observability architecture decisions.
+> **See also:** archive/architectural_concerns.md for logging, monitoring, and observability architecture decisions.
 
 ## Debugging & Observability Toolkit
 
@@ -803,7 +803,7 @@ Build these into the server early:
 
 ---
 
-> **See also:** [archive/architectural_concerns.md](archive/architectural_concerns.md) for error handling architecture and defensive coding patterns.
+> **See also:** archive/architectural_concerns.md for error handling architecture and defensive coding patterns.
 
 ## Common Bugs and What They Look Like
 
@@ -823,7 +823,7 @@ Build these into the server early:
 
 ---
 
-> **See also:** [archive/phase0_bootstrap.md](archive/phase0_bootstrap.md) for step-by-step creation of this directory structure with all stub files.
+> **See also:** archive/phase0_bootstrap.md for step-by-step creation of this directory structure with all stub files.
 
 ## Directory Structure
 
@@ -942,7 +942,7 @@ project-root/
 - **Server-side transcoding** — Convert uploaded videos to web-friendly formats (FFmpeg integration)
 - **Full-text search** — PostgreSQL full-text search across files, messages, projects
 - **Mobile app** — React Native client consuming the same REST API
-- ~~**Backup system**~~ — DONE 2026-06-11: nightly pg_dump + restic to local and B2 repos, see [backups.md](backups.md)
+- ~~**Backup system**~~ — DONE 2026-06-11: nightly pg_dump + restic to local and B2 repos, see backups.md
 - **Plugin/extension system** — Custom widgets loadable at runtime
 - **Federation** — Connect multiple instances for friends running their own servers
 - **End-to-end encrypted chat** — Implement key exchange for private messages
@@ -954,13 +954,7 @@ project-root/
 
 | Document | Relationship |
 |---|---|
-| [archive/api_specification.md](archive/api_specification.md) | Full REST API spec expanding the API Design summary |
 | [websocket_protocol.md](websocket_protocol.md) | Full WebSocket protocol spec expanding the WebSocket Protocol summary |
 | [library_evaluation.md](library_evaluation.md) | Build-vs-buy rationale for each dependency in the Dependencies section |
-| [archive/learning_roadmap.md](archive/learning_roadmap.md) | Study prerequisites for each Phase Breakdown phase |
-| [archive/phase0_bootstrap.md](archive/phase0_bootstrap.md) | Bootstrap guide implementing the directory structure and dependencies |
-| [archive/architectural_concerns.md](archive/architectural_concerns.md) | Infrastructure, security, and performance concerns for every phase |
 | [testing.md](testing.md) | Single source of truth for testing: every suite, the live observation harness, and the session protocol |
 | [manual_testing.md](manual_testing.md) | Server REST + WebSocket manual-test runbook (curl recipes, seed/cleanup flows) |
-| [archive/regression-test-2026-08-23.md](archive/regression-test-2026-08-23.md) | Current green baseline (server 680/2643; SDK 304, sdk-react 52, frontend 36, mobile 244) and the Calendar verification record |
-| [handoff-YYYY-MM-DD.md](archive/handoff-2026-06-15.md) | Per-session handoffs (latest: `handoff-2026-06-15.md`) |

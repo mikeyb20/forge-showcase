@@ -412,7 +412,6 @@ console.error(`[API Error] ${err.status} ${err.errorCode}: ${err.message} (${err
 
 | Document | Relationship |
 |----------|-------------|
-| [archive/api_specification.md](archive/api_specification.md) | Error response format, error codes, HTTP status mapping |
 | [typescript_models.md](typescript_models.md) | `ApiErrorResponse`, `ErrorCode` type definitions |
 | [ui_design_guide.md](ui_design_guide.md) | Toast and inline error visual patterns |
 | [websocket_protocol.md](websocket_protocol.md) | WebSocket error message format |

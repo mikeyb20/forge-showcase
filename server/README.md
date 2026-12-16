@@ -25,4 +25,4 @@ Copy the nearest existing feature. Endpoint: service method, controller method, 
 
 ## Build and test
 
-`scripts/test.sh server "[tag]"` while fixing; `scripts/ci.sh --server` before a PR. Traps (Postgres connections, fresh DB, start folder): [`../docs/fixes/attempts.md`](../docs/fixes/attempts.md#test-traps-not-fixes-but-they-waste-the-same-time).
+`scripts/test.sh server "[tag]"` while fixing; `scripts/ci.sh --server` before a PR. Traps (Postgres connections, fresh DB, start folder): `../docs/fixes/attempts.md`.

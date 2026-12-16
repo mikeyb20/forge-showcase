@@ -1,6 +1,6 @@
 # Roadmap
 
-Where Forge came from and where it is going, one row per system. Built from git history (first commit 2026-02-08; 530 commits and 38 migrations on main by 2026-12-14) and [`decisions.md`](decisions.md). Not per-PR detail: for that, see [`../CHANGELOG.md`](../CHANGELOG.md) and [`fixes/`](fixes/).
+Where Forge came from and where it is going, one row per system. Built from git history (first commit 2026-02-08; 530 commits and 38 migrations on main by 2026-12-14) and [`decisions.md`](decisions.md). Not per-PR detail: for that, see `../CHANGELOG.md` and `fixes/`.
 
 Rule: a PR that adds a system or reworks one adds or updates its row here.
 
@@ -53,7 +53,7 @@ In order. Each step has a gate that must pass before the next.
 | 1 | Deploy main to homebox, then H9 isolation and H10 Postgres 16 | Health ok, backups run |
 | 2 | Check every new system on phone and web; new APK | Pass list in the deploy test guide |
 | 3 | Guest role and QR invites (D-105, 3 PRs, migration 039) | Steps 1-2 done (D-102) |
-| 4 | Pre-test findings T1-T10 and the rest of [`fixes/open.md`](fixes/open.md) | Michael's go per item |
+| 4 | Pre-test findings T1-T10 and the rest of `fixes/open.md` | Michael's go per item |
 | 5 | Public edge: VPS + Pangolin (Gate B) | Michael's go/no-go; phases 1-4 and 6 done (D-101) |
 | 6 | Debt rows in [`debt.md`](debt.md) | One per session |
 | Later | arcane_industry in the browser (fix 80 lane E); calculator past 4D (fix 23); Assistant reads the family calendar (fix 5, Phase 7); a dedicated home box with Forge in a VM (D-106) | |

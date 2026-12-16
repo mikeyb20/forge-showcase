@@ -1133,7 +1133,7 @@ Message `M`: `{"id": 340, "conversation_id": 12, "role": "user"|"assistant", "co
 
 ## To-dos (M-21)
 
-Each signed-in user's own to-do list (F-27), rows in Forge's `todos` table (migration 024), so every change is saved at once. Fix list 41 (migration 032): the automation owner's list (`automation_owner_username`, only while `automation_repo` is set) is rows there too, kept in step with the automation repo's `state/todos.json` in the background by `TodoSyncService` ([server_config.md](server_config.md) `automation_clone_path`, [hosting-homebox.md](hosting-homebox.md#to-dos-from-forge-homebox)): Forge's changes go in one `todos.py apply` batch (one commit) shortly after they are made, and the repo's list (Personal Automation chat edits, the 8:15 PM rollover) is read back every sync, at least every 2 minutes. Per item, the newest change wins. Changes keep working while GitHub is down and sync when it is back.
+Each signed-in user's own to-do list (F-27), rows in Forge's `todos` table (migration 024), so every change is saved at once. Fix list 41 (migration 032): the automation owner's list (`automation_owner_username`, only while `automation_repo` is set) is rows there too, kept in step with the automation repo's `state/todos.json` in the background by `TodoSyncService` ([server_config.md](server_config.md) `automation_clone_path`, hosting-homebox.md): Forge's changes go in one `todos.py apply` batch (one commit) shortly after they are made, and the repo's list (Personal Automation chat edits, the 8:15 PM rollover) is read back every sync, at least every 2 minutes. Per item, the newest change wins. Changes keep working while GitHub is down and sync when it is back.
 
 **Item** (`id` is always a string, Forge's row id):
 ```json

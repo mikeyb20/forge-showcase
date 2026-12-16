@@ -210,7 +210,7 @@ folder" fills the path. Admins only.
   `upstream` BackgroundWorker (fix list 18, key `folders:<path>\n<cursor>`); a full queue
   answers 503 with Retry-After 1. Answers that need no disk (the roots, a bad path or cursor,
   a path outside every root) come back at once without the worker.
-- Where each kind of thing lives on homebox: [storage-layout.md](storage-layout.md).
+- Where each kind of thing lives on homebox: storage-layout.md.
 
 ## Server (implemented)
 

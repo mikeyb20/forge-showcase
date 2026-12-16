@@ -22,9 +22,9 @@ Every repeatable task is a script here, safe to run twice. Run from the repo roo
 | `llm.sh`, `assistant_eval.sh` | Local model runtime and its skill-accuracy eval (`docs/assistant-eval.md`) |
 | `prune-branches.sh` | Lists (or with `--apply` deletes) remote branches whose PRs are closed |
 | `apply-patches.mjs` | npm postinstall: applies `patches/` |
-| `hosting/` | homebox: `deploy.sh`, `isolate.sh` (sandbox), `pg-upgrade.sh`, `watchdog.sh`, `kill-switch.sh`, `edge-check.sh`, `clean-import.sh` ([`../docs/operations.md`](../docs/operations.md)) |
+| `hosting/` | homebox: `deploy.sh`, `isolate.sh` (sandbox), `pg-upgrade.sh`, `watchdog.sh`, `kill-switch.sh`, `edge-check.sh`, `clean-import.sh` (`../docs/operations.md`) |
 | `security/fuzz.sh` | Parser fuzzing (`../tests/security/` has the route sweep) |
-| `showcase/export.sh` | Scrubbed public copy to `mikeyb20/forge-showcase` (D-136): `--dry-run` builds and checks only; rules in `../showcase/` |
+| `showcase/export.sh` | Scrubbed public copy to `mikeyb20/forge-showcase` (D-136): `--dry-run` builds and checks only; rules in `../showcase/`; `fix-links.py` unlinks links to left-out files |
 | `demo/` | Guest demo account and CC-licensed music |
 | `observe/` | Log tails for human-in-the-loop test sessions |
 | `fonts/` | Builds the phone font files |

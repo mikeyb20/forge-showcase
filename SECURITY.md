@@ -4,7 +4,7 @@ Forge is a personal home server that is being hardened to run on a public domain
 
 ## Reporting
 
-Forge has one maintainer. Report a problem privately to Michael (the repo owner), not in a public issue. Include the route or file, the steps, and what an attacker gains. Expect an answer within a week; fixes follow the merge rule in `CLAUDE.md` and are recorded in [`docs/fixes/`](docs/fixes/).
+Forge has one maintainer. Report a problem privately to Michael (the repo owner), not in a public issue. Include the route or file, the steps, and what an attacker gains. Expect an answer within a week; fixes follow the merge rule in `CLAUDE.md` and are recorded in `docs/fixes/`.
 
 ## What is exposed
 
@@ -37,11 +37,11 @@ Accepted for now: `/api/health` shows database state on the tailnet (A-27); old 
 
 ## How it was checked
 
-- Full audit before going public, 27 findings, with the fix PR for each: [`docs/security/audit-2026-12.md`](docs/security/audit-2026-12.md).
-- Second full audit and leak hunt (2026-12-14, S-01..S-14, L-1..L-5, plan): [`docs/security/audit-2026-12-14-full.md`](docs/security/audit-2026-12-14-full.md).
+- Full audit before going public, 27 findings, with the fix PR for each: `docs/security/audit-2026-12.md`.
+- Second full audit and leak hunt (2026-12-14, S-01..S-14, L-1..L-5, plan): `docs/security/audit-2026-12-14-full.md`.
 - Re-run before Gate B: `tests/security/route_sweep.py`, `scripts/security/fuzz.sh`, gitleaks, `npm audit`.
-- Claude's phone and web pre-test of each deploy; findings go to [`docs/fixes/open.md`](docs/fixes/open.md).
+- Claude's phone and web pre-test of each deploy; findings go to `docs/fixes/open.md`.
 
 ## Operating it safely
 
-Deploy, rollback, backups, the kill switch and what to do on a bad day: [`docs/operations.md`](docs/operations.md) and [`docs/incident.md`](docs/incident.md).
+Deploy, rollback, backups, the kill switch and what to do on a bad day: `docs/operations.md` and `docs/incident.md`.

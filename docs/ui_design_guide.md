@@ -749,5 +749,4 @@ import { Home, File, Music, MessageSquare, FolderOpen, Settings, Bell } from 'lu
 |----------|-------------|
 | [typescript_models.md](typescript_models.md) | TypeScript interfaces for all data flowing into components |
 | [error_handling.md](error_handling.md) | How errors are displayed (toast, inline, boundary) |
-| [archive/api_specification.md](archive/api_specification.md) | API endpoints that pages call |
 | [websocket_protocol.md](websocket_protocol.md) | Real-time updates powering chat, notifications, stats |

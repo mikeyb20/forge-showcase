@@ -82,7 +82,7 @@ What `build-games.sh` expects from a game repo (lanes D and E follow it):
 ## Setup on homebox (once)
 
 Needs the Forge release with the `/games/` route deployed first (*Updating Forge later* in
-[hosting-homebox.md](hosting-homebox.md)), and the Bastion web build merged on its `main`.
+hosting-homebox.md), and the Bastion web build merged on its `main`.
 Paste each block in a terminal on homebox.
 
 **1. Install the Emscripten SDK 7.0.5.** Downloads 339 MB (wasm-binaries 307.8 MB + its own

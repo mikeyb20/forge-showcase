@@ -842,7 +842,6 @@ interface OptimisticMessage extends Message {
 
 | Document | Relationship |
 |----------|-------------|
-| [archive/api_specification.md](archive/api_specification.md) | API endpoints that return these types |
 | [error_handling.md](error_handling.md) | `ApiErrorResponse` and error code handling |
 | [ui_design_guide.md](ui_design_guide.md) | How these types render in the UI |
 | `server/src/db/migrations/001_initial_schema.sql` | Source SQL schema these interfaces map from |

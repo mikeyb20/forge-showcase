@@ -1,6 +1,6 @@
 # Debt
 
-Known code debt that is logged but not scheduled. Each item is small enough for one session. Counts that must not grow are frozen in `debt-limits.txt` (`scripts/debt-ratchet.sh`). The earlier tracker, with its finished phases 1-6a, is [`archive/improvement_plan.md`](archive/improvement_plan.md).
+Known code debt that is logged but not scheduled. Each item is small enough for one session. Counts that must not grow are frozen in `debt-limits.txt` (`scripts/debt-ratchet.sh`). The earlier tracker, with its finished phases 1-6a, is `archive/improvement_plan.md`.
 
 Rechecked on main b23bfdf, 2026-12-14. When you fix one, delete its row in the same PR and lower the ratchet limit if a count fell.
 

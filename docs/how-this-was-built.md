@@ -7,7 +7,6 @@ Forge was built by Michael directing AI coding agents (Claude Code), not by typi
 | Michael | Claude (cloud and local Claude Code sessions) |
 |---|---|
 | Decides what to build and in what order; every product, security and hosting choice in [`decisions.md`](decisions.md) is his or accepted by him | Writes the code, tests and docs, one feature or fix per session and branch, one PR per session |
-| Approves specs, plans and picks; says "go" before anything is built ([`fixes/open.md`](fixes/open.md) is log-only until then) | Proposes options with a recommendation; asks when a choice changes the goal |
 | Runs every command on the live box (deploys, migrations, backups, isolation) from paste blocks | Writes those paste blocks and the scripts behind them; never touches the live box directly |
 | Tests on his phone (Galaxy A54) and desktop, and reports what's wrong | Runs the full suites, browser smoke, benchmarks and a phone/web pre-test before each deploy |
 | Reviews merges (or delegates self-merge under the merge rule, D-56, D-99) | Merges only after the gate passes on latest main, one PR at a time |

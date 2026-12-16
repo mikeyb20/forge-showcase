@@ -21,7 +21,7 @@ pieces are wired together.
 | Browser smoke | `e2e/smoke/core.mjs` via `scripts/e2e-smoke.sh` | One real login and a walk through the main pages against a real server, plus a sanitizer check of the server log. | `scripts/ci.sh --e2e` |
 | End-to-end (pytest) | `tests/e2e/` | Multi-user journeys over HTTP (sign-up, sharing, file life cycle). | by hand, server running |
 | Security sweep | `tests/security/route_sweep.py`, fuzz targets | Every route with no token, a member token and a media token; malformed input. | by hand, see its README |
-| Hand checks | [`testing/ac-manual.md`](testing/ac-manual.md), the release record in [`spec/05-release.md`](spec/05-release.md) | Things only a person can judge: real phone, real Tailscale, look and feel. | before a release |
+| Hand checks | [`testing/ac-manual.md`](testing/ac-manual.md), the release record in `spec/05-release.md` | Things only a person can judge: real phone, real Tailscale, look and feel. | before a release |
 
 **Deliberately not tested by code:**
 
@@ -61,7 +61,7 @@ in [`STATUS.md`](STATUS.md#coverage).
 
 **3. Does a bug that got through get a test? Escapes.** Every bug found after merge (by
 Michael, a pre-test pass, or an audit) gets a failing test first, then the fix, in the same PR.
-If the first fix did not hold, add a row to [`fixes/attempts.md`](fixes/attempts.md). A run of
+If the first fix did not hold, add a row to `fixes/attempts.md`. A run of
 escapes in one area is the signal that the area needs more tests, which coverage alone will not
 show.
 
@@ -211,7 +211,7 @@ to the test URL, and afterwards reset again and onboard to the live
 
 The installed APK is a release build (no Metro, `console.log` stripped), so a phone JS fix can
 only be checked on the device after a new APK is built from the deployed commit
-([`hosting-homebox.md`](hosting-homebox.md#phone-app-downloads-homebox)). Log such a fix
+(`hosting-homebox.md`). Log such a fix
 as "pending on device" until then.
 
 **Without the phone:** the phone app can be exported for the web with Expo and driven in
@@ -221,6 +221,6 @@ recipe is in [`mobile/testing.md`](mobile/testing.md).
 ## History
 
 The June to August 2026 tab-by-tab sweep (Home, Files, Chat, Music, Notes, Photos, Calendar) and
-its regression record are archived in [`archive/`](archive/README.md). The two-machine setup it
+its regression record are archived in `archive/`. The two-machine setup it
 describes (a devbox dev box and a "homebox" host) is retired: Forge runs as `forge.service` on
-homebox ([`operations.md`](operations.md)).
+homebox (`operations.md`).

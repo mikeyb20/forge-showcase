@@ -421,7 +421,7 @@ This is also where Expo push notifications start firing for real:
 
 - iOS — no Mac in scope
 - Web target — explicitly out of scope per project decision
-- Performance profiling under load — see [`../archive/architectural_concerns.md`](../archive/architectural_concerns.md)
+- Performance profiling under load — see `../archive/architectural_concerns.md`
 - Server-side fuzz / load testing — see `tests/`
 
 For those, file an issue or extend the relevant doc rather than expanding this one.

@@ -8,7 +8,7 @@ How to use it:
 - To change a decision, add a new row that says what it supersedes and mark the old row `superseded (D-NN)`. Never edit the old row's text.
 - Status words: `decided` (Michael chose), `accepted` (a build choice Michael accepted), `superseded (D-NN)`, `dropped`.
 - Rows D-01 to D-82 were written during the Hub v2 spec and Phase 6 (2026-12-07 to 2026-12-09); their IDs match the spec in `docs/spec/`. Rows from D-83 were back-filled on 2026-12-14 from earlier history (README, archived docs, project notes) and keep the date the decision was made.
-- Failed or dropped fixes are not decisions: they go in [`fixes/attempts.md`](fixes/attempts.md).
+- Failed or dropped fixes are not decisions: they go in `fixes/attempts.md`.
 
 
 | ID | Date | Decision | Reason | Supersedes | Status |

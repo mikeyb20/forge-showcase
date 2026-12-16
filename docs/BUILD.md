@@ -2,7 +2,7 @@
 
 How-tos for a fresh cloud container or a box like homebox. Test strategy and the manual,
 observation and phone flows are in [`testing.md`](testing.md); hosting and deploy steps are in
-[`hosting-homebox.md`](hosting-homebox.md).
+`hosting-homebox.md`.
 
 ## One-time setup (fresh Ubuntu container)
 

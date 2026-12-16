@@ -24,7 +24,7 @@ assistant is separate work using a standard runtime on this PC.
 
 ## Setup (on the Forge box)
 
-Do [hosting-homebox.md](hosting-homebox.md) H0 to H4 first (Forge as a service, clean database,
+Do hosting-homebox.md H0 to H4 first (Forge as a service, clean database,
 backups). Install the timer units with `FORGE_REPO=$HOME/forge-main`.
 
 The Forge box is the PC Forge runs on (`homebox`); `kiwix-serve.service` runs as that user. Edit
@@ -52,7 +52,7 @@ Until step 4 is done, Forge's Library page shows "Library is not set up".
    Then open Forge > Library: it lists the books.
 5. **Backups.** [Storage on homebox](#storage-on-homebox) steps 6 and 7.
 6. **Away drive (later).** Monthly: `scripts/library.sh mirror /srv/library /media/<away>/library`, then
-   `restic copy` the Forge repo onto it (never `rsync` a restic repo, see [backups.md](backups.md)).
+   `restic copy` the Forge repo onto it (never `rsync` a restic repo, see backups.md).
    Store the drive away from the house.
 
 New ZIMs: run `offline-library/fetch_library.py` into `/srv/library`, then `scripts/library.sh index`;
@@ -118,7 +118,7 @@ cd ~/forge/packages/forge-sdk && KIWIX_TEST_URL=http://localhost:8090 npx vitest
 ## Storage on homebox
 
 Where everything lives now (drives, free space, one home per kind of thing, the rules for the
-4 TB drive): [storage-layout.md](storage-layout.md). The steps below are the original 2026-11-22
+4 TB drive): storage-layout.md. The steps below are the original 2026-11-22
 set-up of `/srv` and `/mnt/storage`. Since 2026-12-08 the library's ZIMs live on the 4 TB drive
 (`/mnt/storage/library`), not in `/srv/library`.
 

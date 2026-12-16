@@ -21,7 +21,7 @@ The access token rides in the subprotocol list, not the URL, so proxy access log
 
 ### Handshake
 
-> **See also:** [archive/learning_roadmap.md](archive/learning_roadmap.md) Phase 9 for WebSocket study prerequisites.
+> **See also:** archive/learning_roadmap.md Phase 9 for WebSocket study prerequisites.
 
 Client sends a standard HTTP upgrade request. The server checks, in order:
 
@@ -43,7 +43,7 @@ The JWT used during handshake has a short lifespan (15 min). A socket lives no l
 
 ### Reconnection
 
-> **See also:** [archive/architectural_concerns.md](archive/architectural_concerns.md) Section 7.1 for WebSocket connection lifecycle concerns and gap-filling strategies.
+> **See also:** archive/architectural_concerns.md Section 7.1 for WebSocket connection lifecycle concerns and gap-filling strategies.
 
 Client-side reconnection with exponential backoff:
 
@@ -184,7 +184,7 @@ Returns missed messages. If there are too many (> 100 per channel), returns only
 
 ## Chat Messages
 
-> **See also:** [archive/api_specification.md](archive/api_specification.md) Chat endpoints for the REST API fallback for sending and retrieving messages.
+> **See also:** archive/api_specification.md Chat endpoints for the REST API fallback for sending and retrieving messages.
 
 ### chat:send (Client → Server)
 
@@ -460,7 +460,7 @@ Only includes users who are not offline.
 
 ## Dashboard / Live Data
 
-> **See also:** [archive/api_specification.md](archive/api_specification.md) `/api/v1/admin/stats` endpoint for the REST equivalent of system stats.
+> **See also:** archive/api_specification.md `/api/v1/admin/stats` endpoint for the REST equivalent of system stats.
 
 ### stats:update (Server → Client)
 
@@ -619,7 +619,7 @@ Pongs alone do not keep a connection open. A connection that sends no valid clie
 
 ## Rate Limiting
 
-> **See also:** [archive/api_specification.md](archive/api_specification.md) Rate Limits section for REST API rate limits, and [archive/architectural_concerns.md](archive/architectural_concerns.md) Section 3.5 for DoS mitigation strategy.
+> **See also:** archive/api_specification.md Rate Limits section for REST API rate limits, and archive/architectural_concerns.md Section 3.5 for DoS mitigation strategy.
 
 WebSocket messages are rate-limited per connection:
 
@@ -688,9 +688,6 @@ If a client repeatedly exceeds limits (3 rate limit errors in 1 minute), the ser
 
 | Document | Relationship |
 |---|---|
-| [archive/api_specification.md](archive/api_specification.md) | REST API spec; WebSocket section references this protocol |
 | [overview.md](overview.md) | WebSocket Handler description and protocol summary |
 | [error_handling.md](error_handling.md) | Error flow and response format |
-| [archive/learning_roadmap.md](archive/learning_roadmap.md) | Phase 9 covers WebSocket learning prerequisites |
-| [archive/architectural_concerns.md](archive/architectural_concerns.md) | Section 7 covers real-time system concerns |
 | [library_evaluation.md](library_evaluation.md) | WebSocket framing build-vs-buy decision |

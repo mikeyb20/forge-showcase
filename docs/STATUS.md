@@ -4,14 +4,14 @@ Progress and numbers that change. CLAUDE.md holds only rules and pointers; updat
 instead of adding status there.
 
 ## What's live
-- Forge runs as `forge.service` on homebox, tailnet only (setup: [`hosting-homebox.md`](hosting-homebox.md)).
+- Forge runs as `forge.service` on homebox, tailnet only (setup: `hosting-homebox.md`).
   The deployed revision is in `/opt/forge/REVISION` on that box; `scripts/hosting/deploy.sh` installs a new one.
   Deployed now: `v2026.12.15.1` (6d7c8a7, fix rounds 1-5), 2026-12-15. Every deployed version, its commit
-  and its tag: [`../CHANGELOG.md`](../CHANGELOG.md).
-- Phase 6 launch list: [`spec/05-release.md`](spec/05-release.md). Fixes and additions merged since
-  launch: [`fixes/2026-12.md`](fixes/2026-12.md). Open debt: [`debt.md`](debt.md).
-- Open fixes and to-dos: [`fixes/open.md`](fixes/open.md); items move into the month file when merged.
-  Decisions: [`decisions.md`](decisions.md). Failed or dropped fixes: [`fixes/attempts.md`](fixes/attempts.md).
+  and its tag: `../CHANGELOG.md`.
+- Phase 6 launch list: `spec/05-release.md`. Fixes and additions merged since
+  launch: `fixes/2026-12.md`. Open debt: [`debt.md`](debt.md).
+- Open fixes and to-dos: `fixes/open.md`; items move into the month file when merged.
+  Decisions: [`decisions.md`](decisions.md). Failed or dropped fixes: `fixes/attempts.md`.
 
 ## CI
 - GitHub Actions: all of the last 100 workflow runs never started ("recent account payments have

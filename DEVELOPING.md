@@ -111,12 +111,12 @@ forge/
 
 ## Status
 
-Live on Michael's home server (homebox) over Tailscale since 2026-12-05; being hardened for a public domain ([`SECURITY.md`](SECURITY.md)). About 189,000 lines of code, 70,000 of them tests; 38 migrations. What's deployed and the current test counts: [`docs/STATUS.md`](docs/STATUS.md). Versions: [`CHANGELOG.md`](CHANGELOG.md). History and what's next: [`docs/ROADMAP.md`](docs/ROADMAP.md).
+Live on Michael's home server (homebox) over Tailscale since 2026-12-05; being hardened for a public domain ([`SECURITY.md`](SECURITY.md)). About 189,000 lines of code, 70,000 of them tests; 38 migrations. What's deployed and the current test counts: [`docs/STATUS.md`](docs/STATUS.md). Versions: `CHANGELOG.md`. History and what's next: [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## Documentation
 
 Start with [`ARCHITECTURE.md`](ARCHITECTURE.md), then the index in [`docs/README.md`](docs/README.md), which lists every doc and whether it is live or a record. Each top folder has a README with its map: [`server/`](server/README.md), [`packages/`](packages/README.md), [`frontend/`](frontend/README.md), [`mobile/`](mobile/README.md), [`scripts/`](scripts/README.md), [`deploy/`](deploy/README.md).
 
 - [docs/decisions.md](docs/decisions.md) and [docs/adr/](docs/adr/README.md): why things are the way they are
-- [docs/fixes/](docs/fixes/README.md): open fixes, shipped fixes, failed attempts
+- docs/fixes/: open fixes, shipped fixes, failed attempts
 - [docs/how-this-was-built.md](docs/how-this-was-built.md): how the work is done with Claude Code, and its controls
