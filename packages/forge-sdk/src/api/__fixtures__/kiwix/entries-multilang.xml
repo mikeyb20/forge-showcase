@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:dc="http://purl.org/dc/terms/"
+      xmlns:opds="https://specs.opds.io/opds-1.2"
+      xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">
+  <id>3fd8649e-95ae-2046-80f9-c63f82d7cd87</id>
+
+  <link rel="self"
+        href="/kiwix/catalog/v2/entries?count=-1"
+        type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <link rel="start"
+        href="/kiwix/catalog/v2/root.xml"
+        type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link rel="up"
+        href="/kiwix/catalog/v2/root.xml"
+        type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+
+  <title>Filtered Entries (count=-1)</title>
+  <updated>2026-12-10T12:20:58Z</updated>
+  <totalResults>4</totalResults>
+  <startIndex>0</startIndex>
+  <itemsPerPage>4</itemsPerPage>
+  <entry>
+    <id>urn:uuid:5ff759e2-d163-8d6f-9ee3-5e906c233a4d</id>
+    <title>WikiMed</title>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <summary>Test book wikimed_en_test</summary>
+    <language>eng</language>
+    <name>wikimed_en_test</name>
+    <flavour></flavour>
+    <category></category>
+    <tags>_ftindex:yes;_ftindex:yes;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>2</articleCount>
+    <mediaCount>1</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/kiwix/catalog/v2/illustration/5ff759e2-d163-8d6f-9ee3-5e906c233a4d/?size=48"
+          type="text/plain;charset=utf-8;width=48;height=48;scale=1"/>
+    <link type="text/html" href="/kiwix/content/wikimed_en_test" />
+    <author>
+      <name>t</name>
+    </author>
+    <publisher>
+      <name>t</name>
+    </publisher>
+    <dc:issued>2026-12-10T00:00:00Z</dc:issued>
+    
+  </entry>
+  <entry>
+    <id>urn:uuid:661f9756-b85e-823f-cb4b-f46cdf4cc2de</id>
+    <title>Wikivoyage</title>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <summary>Test book wikivoyage_en_test</summary>
+    <language>eng</language>
+    <name>wikivoyage_en_test</name>
+    <flavour></flavour>
+    <category></category>
+    <tags>_ftindex:yes;_ftindex:yes;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>2</articleCount>
+    <mediaCount>1</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/kiwix/catalog/v2/illustration/661f9756-b85e-823f-cb4b-f46cdf4cc2de/?size=48"
+          type="text/plain;charset=utf-8;width=48;height=48;scale=1"/>
+    <link type="text/html" href="/kiwix/content/wikivoyage_en_test" />
+    <author>
+      <name>t</name>
+    </author>
+    <publisher>
+      <name>t</name>
+    </publisher>
+    <dc:issued>2026-12-10T00:00:00Z</dc:issued>
+    
+  </entry>
+  <entry>
+    <id>urn:uuid:818431c8-b83c-8ad8-356c-f5acc039fbcd</id>
+    <title>FOSS Cooking</title>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <summary>Test book foss_cooking_multi</summary>
+    <language>eng,fra,deu,nld,spa,ita,por,pol,ara,vie,kor</language>
+    <name>foss_cooking_multi</name>
+    <flavour></flavour>
+    <category></category>
+    <tags>_ftindex:yes;_ftindex:yes;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>2</articleCount>
+    <mediaCount>1</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/kiwix/catalog/v2/illustration/818431c8-b83c-8ad8-356c-f5acc039fbcd/?size=48"
+          type="text/plain;charset=utf-8;width=48;height=48;scale=1"/>
+    <link type="text/html" href="/kiwix/content/foss_cooking_multi" />
+    <author>
+      <name>t</name>
+    </author>
+    <publisher>
+      <name>t</name>
+    </publisher>
+    <dc:issued>2026-12-10T00:00:00Z</dc:issued>
+    
+  </entry>
+  <entry>
+    <id>urn:uuid:99dc2b84-4504-1582-cf6b-526a6a0f6dd8</id>
+    <title>Wikipédia FR</title>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <summary>Test book wikipedia_fr_test</summary>
+    <language>fra</language>
+    <name>wikipedia_fr_test</name>
+    <flavour></flavour>
+    <category></category>
+    <tags>_ftindex:yes;_ftindex:yes;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>2</articleCount>
+    <mediaCount>1</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/kiwix/catalog/v2/illustration/99dc2b84-4504-1582-cf6b-526a6a0f6dd8/?size=48"
+          type="text/plain;charset=utf-8;width=48;height=48;scale=1"/>
+    <link type="text/html" href="/kiwix/content/wikipedia_fr_test" />
+    <author>
+      <name>t</name>
+    </author>
+    <publisher>
+      <name>t</name>
+    </publisher>
+    <dc:issued>2026-12-10T00:00:00Z</dc:issued>
+    
+  </entry>
+</feed>

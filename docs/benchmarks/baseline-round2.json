@@ -1,0 +1,211 @@
+{
+  "label": "main ef2dcd6 (round 2 baseline)",
+  "date": "2026-12-09",
+  "build": "Release",
+  "tool": "scripts/bench.py",
+  "runs": 5,
+  "suites": {
+    "connections": {
+      "n": 6400,
+      "avg_ms": 4.243,
+      "p50_ms": 3.474,
+      "p95_ms": 10.218,
+      "p99_ms": 14.497,
+      "max_ms": 33.077,
+      "clients": 16,
+      "rps": 3648.1
+    },
+    "login": {
+      "n": 8,
+      "avg_ms": 19.435,
+      "p50_ms": 18.312,
+      "p95_ms": 26.629,
+      "p99_ms": 26.629,
+      "max_ms": 26.629
+    },
+    "login_stall": {
+      "n": 83,
+      "avg_ms": 1.47,
+      "p50_ms": 0.437,
+      "p95_ms": 15.2,
+      "p99_ms": 18.213,
+      "max_ms": 24.352
+    },
+    "upload": {
+      "small": {
+        "n": 20,
+        "avg_ms": 3.353,
+        "p50_ms": 3.111,
+        "p95_ms": 4.35,
+        "p99_ms": 4.7,
+        "max_ms": 4.7,
+        "mb_per_s": 2.91
+      },
+      "large": {
+        "n": 3,
+        "avg_ms": 67.96,
+        "p50_ms": 59.086,
+        "p95_ms": 80.759,
+        "p99_ms": 80.759,
+        "max_ms": 80.759,
+        "mb_per_s": 147.15
+      }
+    },
+    "media": {
+      "stream_status": 200,
+      "range_status": 206,
+      "full": {
+        "n": 20,
+        "avg_ms": 1.059,
+        "p50_ms": 0.985,
+        "p95_ms": 1.37,
+        "p99_ms": 2.174,
+        "max_ms": 2.174
+      },
+      "range_64k": {
+        "n": 20,
+        "avg_ms": 0.772,
+        "p50_ms": 0.764,
+        "p95_ms": 0.951,
+        "p99_ms": 1.12,
+        "max_ms": 1.12
+      }
+    },
+    "download": {
+      "n": 20,
+      "avg_ms": 0.753,
+      "p50_ms": 0.653,
+      "p95_ms": 0.961,
+      "p99_ms": 1.474,
+      "max_ms": 1.474,
+      "statuses": {
+        "200": 1,
+        "304": 19
+      },
+      "bytes_sent": 1048576,
+      "etag": true
+    },
+    "websocket": {
+      "n": 20,
+      "avg_ms": 1.264,
+      "p50_ms": 1.18,
+      "p95_ms": 1.73,
+      "p99_ms": 2.617,
+      "max_ms": 2.617
+    },
+    "image_upload_stall": {
+      "photo_bytes": 4928440,
+      "uploads": {
+        "n": 10,
+        "avg_ms": 154.659,
+        "p50_ms": 145.861,
+        "p95_ms": 183.477,
+        "p99_ms": 183.477,
+        "max_ms": 183.477
+      },
+      "health": {
+        "n": 470,
+        "avg_ms": 3.67,
+        "p50_ms": 0.43,
+        "p95_ms": 0.713,
+        "p99_ms": 150.355,
+        "max_ms": 182.632
+      }
+    },
+    "download_large": {
+      "n": 5,
+      "avg_ms": 56.814,
+      "p50_ms": 56.302,
+      "p95_ms": 63.126,
+      "p99_ms": 63.126,
+      "max_ms": 63.126,
+      "size_mb": 100,
+      "mb_per_s": 1760.1,
+      "server_cpu_s_per_download": 0.052
+    },
+    "authed": {
+      "tool": "ab -k",
+      "clients": 16,
+      "n": 20000,
+      "rps": 4421.19,
+      "mean_ms": 3.619,
+      "failed": 0.0,
+      "non_2xx": 0
+    },
+    "upstream_stall": {
+      "n": 3112,
+      "avg_ms": 0.485,
+      "p50_ms": 0.434,
+      "p95_ms": 0.622,
+      "p99_ms": 1.278,
+      "max_ms": 12.77,
+      "stub_delay_s": 6.0,
+      "answers": {
+        "weather_202": 32,
+        "fx_200": 16
+      }
+    }
+  },
+  "spread": {
+    "connections.rps": {
+      "min": 3471.7,
+      "max": 3848.4
+    },
+    "login.avg_ms": {
+      "min": 18.377,
+      "max": 21.41
+    },
+    "login_stall.max_ms": {
+      "min": 21.125,
+      "max": 38.374
+    },
+    "upload.small.mb_per_s": {
+      "min": 2.72,
+      "max": 3.72
+    },
+    "upload.large.mb_per_s": {
+      "min": 126.97,
+      "max": 179.25
+    },
+    "media.full.avg_ms": {
+      "min": 0.967,
+      "max": 1.262
+    },
+    "download.avg_ms": {
+      "min": 0.532,
+      "max": 1.224
+    },
+    "websocket.avg_ms": {
+      "min": 1.057,
+      "max": 1.829
+    },
+    "image_upload_stall.health.max_ms": {
+      "min": 180.859,
+      "max": 186.408
+    },
+    "image_upload_stall.health.p99_ms": {
+      "min": 136.806,
+      "max": 179.846
+    },
+    "download_large.mb_per_s": {
+      "min": 1604.9,
+      "max": 1913.2
+    },
+    "download_large.server_cpu_s_per_download": {
+      "min": 0.05,
+      "max": 0.062
+    },
+    "authed.rps": {
+      "min": 4134.79,
+      "max": 4771.16
+    },
+    "upstream_stall.max_ms": {
+      "min": 6.948,
+      "max": 20.207
+    },
+    "upstream_stall.p99_ms": {
+      "min": 0.783,
+      "max": 3.071
+    }
+  }
+}

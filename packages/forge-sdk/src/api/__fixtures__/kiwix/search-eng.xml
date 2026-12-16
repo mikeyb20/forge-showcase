@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/"
+     xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Search: water</title>
+    <link>/kiwix/search?pattern=water&amp;books.filter.lang=eng&amp;format=xml&amp;start=1&amp;pageLength=25</link>
+    <description>Search result for water</description>
+    <opensearch:totalResults>7</opensearch:totalResults>
+    <opensearch:startIndex>1</opensearch:startIndex>
+    <opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+    <atom:link rel="search" type="application/opensearchdescription+xml" href="/kiwix/search/searchdescription.xml"/>
+    <opensearch:Query role="request"
+      searchTerms="water"
+      language="eng"
+      startIndex="1"
+      count="25"
+    />
+    <item>
+      <title>Water purification</title>
+      <link>/kiwix/content/wikipedia_en_test/Water_purification.html</link>
+        <description><b>Water</b> purification <b>Water</b> purification is the process of removing undesirable chemicals, biological contaminants and suspended solids from <b>water</b>. Methods include filtration, boiling and outside reference. See also oral rehydration. Fixed-colour infobox...</description>
+        <book>
+          <title>Wikipedia</title>
+        </book>
+        <wordCount>31</wordCount>
+    </item>
+    <item>
+      <title>Dehydration</title>
+      <link>/kiwix/content/wikimed_en_test/Dehydration.html</link>
+        <description>Dehydration Dehydration is a lack of total body <b>water</b>. <b>Water</b> purification prevents illness. Fixed-colour infobox...</description>
+        <book>
+          <title>Medical encyclopedia</title>
+        </book>
+        <wordCount>15</wordCount>
+    </item>
+    <item>
+      <title>Filtration</title>
+      <link>/kiwix/content/wikipedia_en_test/Filtration.html</link>
+        <description>Filtration Filtration is a process that separates solids from fluids. It is used in <b>water</b> purification and many industries. Back to <b>water</b> purification. Fixed-colour infobox...</description>
+        <book>
+          <title>Wikipedia</title>
+        </book>
+        <wordCount>25</wordCount>
+    </item>
+    <item>
+      <title>Main Page</title>
+      <link>/kiwix/content/wikipedia_en_test/Main_Page.html</link>
+        <description>Main Page Welcome to the test Wikipedia. Read <b>Water</b> purification. Fixed-colour infobox...</description>
+        <book>
+          <title>Wikipedia</title>
+        </book>
+        <wordCount>12</wordCount>
+    </item>
+    <item>
+      <title>Kettle repair</title>
+      <link>/kiwix/content/ifixit_en_test/Kettle_repair.html</link>
+        <description>Kettle repair How to repair an electric kettle used for boiling <b>water</b>. Fixed-colour infobox...</description>
+        <book>
+          <title>iFixit</title>
+        </book>
+        <wordCount>14</wordCount>
+    </item>
+    <item>
+      <title>Fever</title>
+      <link>/kiwix/content/wikimed_en_test/Fever.html</link>
+        <description>Fever Fever is a body temperature above the normal range. Drink <b>water</b> and rest. Fixed-colour infobox...</description>
+        <book>
+          <title>Medical encyclopedia</title>
+        </book>
+        <wordCount>16</wordCount>
+    </item>
+    <item>
+      <title>Oral rehydration therapy</title>
+      <link>/kiwix/content/wikipedia_en_test/Oral_rehydration_therapy.html</link>
+        <description>Oral rehydration therapy Oral rehydration therapy is a type of fluid replacement used to prevent and treat dehydration. Clean <b>water</b> matters. Fixed-colour infobox...</description>
+        <book>
+          <title>Wikipedia</title>
+        </book>
+        <wordCount>23</wordCount>
+    </item>
+  </channel>
+</rss>

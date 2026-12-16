@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:dc="http://purl.org/dc/terms/"
+      xmlns:opds="https://specs.opds.io/opds-1.2"
+      xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">
+  <id>a1f8b0b3-9695-c999-7afc-4b46fdc2e13b</id>
+
+  <link rel="self"
+        href="/kiwix/catalog/v2/entries?count=-1"
+        type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <link rel="start"
+        href="/kiwix/catalog/v2/root.xml"
+        type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link rel="up"
+        href="/kiwix/catalog/v2/root.xml"
+        type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+
+  <title>Filtered Entries (count=-1)</title>
+  <updated>2026-12-08T19:48:25Z</updated>
+  <totalResults>4</totalResults>
+  <startIndex>0</startIndex>
+  <itemsPerPage>4</itemsPerPage>
+  <entry>
+    <id>urn:uuid:2a9a0f38-3879-a97f-d58e-b2ef493af2d3</id>
+    <title>Wikipédia</title>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <summary>Français, articles</summary>
+    <language>fra</language>
+    <name>wikipedia_fr_test</name>
+    <flavour></flavour>
+    <category>wikipedia</category>
+    <tags>_category:wikipedia;wikipedia;_ftindex:yes;_ftindex:yes;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>2</articleCount>
+    <mediaCount>1</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/kiwix/catalog/v2/illustration/2a9a0f38-3879-a97f-d58e-b2ef493af2d3/?size=48"
+          type="text/plain;charset=utf-8;width=48;height=48;scale=1"/>
+    <link type="text/html" href="/kiwix/content/wikipedia_fr_test" />
+    <author>
+      <name>Test</name>
+    </author>
+    <publisher>
+      <name>Forge tests</name>
+    </publisher>
+    <dc:issued>2026-12-08T00:00:00Z</dc:issued>
+    
+  </entry>
+  <entry>
+    <id>urn:uuid:3751971f-519d-6396-e106-a7251fff5823</id>
+    <title>Medical encyclopedia</title>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <summary>WikiMed</summary>
+    <language>eng</language>
+    <name>wikimed_en_test</name>
+    <flavour></flavour>
+    <category>wikipedia</category>
+    <tags>_category:wikipedia;medicine;_ftindex:yes;_ftindex:yes;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>3</articleCount>
+    <mediaCount>1</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/kiwix/catalog/v2/illustration/3751971f-519d-6396-e106-a7251fff5823/?size=48"
+          type="text/plain;charset=utf-8;width=48;height=48;scale=1"/>
+    <link type="text/html" href="/kiwix/content/wikimed_en_test" />
+    <author>
+      <name>Test</name>
+    </author>
+    <publisher>
+      <name>Forge tests</name>
+    </publisher>
+    <dc:issued>2026-12-08T00:00:00Z</dc:issued>
+    
+  </entry>
+  <entry>
+    <id>urn:uuid:5a0b140b-ffa4-08dd-fa18-f7ebb632c8a9</id>
+    <title>iFixit</title>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <summary>Repair guides</summary>
+    <language>eng</language>
+    <name>ifixit_en_test</name>
+    <flavour></flavour>
+    <category>ifixit</category>
+    <tags>_category:ifixit;repair;_ftindex:yes;_ftindex:yes;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>2</articleCount>
+    <mediaCount>1</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/kiwix/catalog/v2/illustration/5a0b140b-ffa4-08dd-fa18-f7ebb632c8a9/?size=48"
+          type="text/plain;charset=utf-8;width=48;height=48;scale=1"/>
+    <link type="text/html" href="/kiwix/content/ifixit_en_test" />
+    <author>
+      <name>Test</name>
+    </author>
+    <publisher>
+      <name>Forge tests</name>
+    </publisher>
+    <dc:issued>2026-12-08T00:00:00Z</dc:issued>
+    
+  </entry>
+  <entry>
+    <id>urn:uuid:a13e3187-d1cc-983f-8743-b04844d90f85</id>
+    <title>Wikipedia</title>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <summary>English, all articles</summary>
+    <language>eng</language>
+    <name>wikipedia_en_test</name>
+    <flavour></flavour>
+    <category>wikipedia</category>
+    <tags>_category:wikipedia;wikipedia;_ftindex:yes;_ftindex:yes;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>4</articleCount>
+    <mediaCount>1</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/kiwix/catalog/v2/illustration/a13e3187-d1cc-983f-8743-b04844d90f85/?size=48"
+          type="text/plain;charset=utf-8;width=48;height=48;scale=1"/>
+    <link type="text/html" href="/kiwix/content/wikipedia_en_test" />
+    <author>
+      <name>Test</name>
+    </author>
+    <publisher>
+      <name>Forge tests</name>
+    </publisher>
+    <dc:issued>2026-12-08T00:00:00Z</dc:issued>
+    
+  </entry>
+</feed>

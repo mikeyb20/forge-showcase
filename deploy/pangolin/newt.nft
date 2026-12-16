@@ -1,0 +1,20 @@
+#!/usr/sbin/nft -f
+# Newt egress on homebox (deploy/pangolin/README.md, step 4). Its own table, so it sits
+# beside ufw's rules (L1, PR 181) without touching them. newt.service loads it in
+# ExecStartPre before every start; loading it again just replaces the table.
+#
+# newt.service already limits Newt to localhost, the VPS and Tailscale DNS. This narrows
+# localhost: the newt user may reach Forge (tcp 8080) and the local DNS stub (port 53)
+# and nothing else on 127.0.0.1 / ::1 (not Postgres 5432, kiwix 8090, local models, ...).
+table inet newt_egress
+delete table inet newt_egress
+table inet newt_egress {
+    chain output {
+        type filter hook output priority filter; policy accept;
+        meta skuid != "newt" accept
+        oifname != "lo" accept
+        tcp dport 8080 accept
+        meta l4proto { tcp, udp } th dport 53 accept
+        counter reject
+    }
+}

@@ -1,0 +1,10 @@
+# Debt ratchet limits: scripts/debt-ratchet.sh fails when a count rises above its limit.
+# A limit never rises without a reason in the PR. Lower it (scripts/debt-ratchet.sh --lower)
+# in the same PR that lowers the count.
+todo_fixme 3
+record_casts 29
+eslint_disable 28
+ts_ignore 0
+sql_concat 7
+cpp_files_over_1000 3
+ts_files_over_800 4

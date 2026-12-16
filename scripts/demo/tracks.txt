@@ -1,0 +1,14 @@
+# Wikimedia Commons file titles for the demo guest's music (scripts/demo/fetch-tracks.sh).
+# One title per line; blank lines and lines starting with # are ignored.
+# Every title is checked at run time: it must exist on Commons and its
+# LicenseShortName must be plain CC BY (no SA, NC or ND), or it is skipped.
+File:Kevin MacLeod - Carefree.ogg
+File:Kevin MacLeod - Monkeys Spinning Monkeys.ogg
+File:Kevin MacLeod - Fluffing a Duck.ogg
+File:Kevin MacLeod - Erik Satie Gymnopedie No 3.ogg
+File:Kevin MacLeod - Backed Vibes Clean.ogg
+File:Kevin MacLeod - The Endless.ogg
+File:Kevin MacLeod - Sinfonia 3.ogg
+File:Kevin MacLeod - Winner Winner.ogg
+File:MacLeod, Kevin - Snowdrop.ogg
+File:MacLeod, Kevin - Waterford.ogg

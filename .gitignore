@@ -1,0 +1,64 @@
+# Build artifacts
+server/build/
+server/build-release/
+server/build-fuzz/
+*.o
+*.d
+compile_commands.json
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Workspace node_modules (root + per-package)
+node_modules/
+packages/*/node_modules/
+mobile/node_modules/
+packages/*/dist/
+
+# TypeScript incremental build info
+*.tsbuildinfo
+
+# Storage (uploaded files, covers, thumbnails — any location)
+storage/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Claude Code runtime artifacts (session locks, etc.)
+.claude/*.lock
+
+# Logs and profiling
+*.log
+*.prof
+
+# Build caches
+.ccache/
+CMakeUserPresets.json
+
+# Python
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local docker-compose override (machine-specific, not for the repo)
+deploy/docker-compose.override.yml
+
+# observation harness: per-machine pointer to the active session file
+.design-audit/.current-session
+# Screenshots from scripts/observe and e2e/web (13.8 MB were tracked before 2026-11); keep notes only
+.design-audit/*.png
+server/build-cov/

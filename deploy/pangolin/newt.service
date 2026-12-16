@@ -1,0 +1,72 @@
+# Newt, Pangolin's connector, on homebox (deploy/pangolin/README.md, step 4).
+# It dials OUT to the VPS (no port opens at home) and hands guest requests to Forge on
+# 127.0.0.1:8080. Based on the unit in docs.pangolin.net/manage/sites/install-newt
+# (checked 2026-12-13), with these changes:
+#   - runs as the locked system user "newt", not root, with no capabilities
+#   - userspace WireGuard (Newt's default; --native is never set), so no CAP_NET_ADMIN
+#   - client tunnels and Newt's SSH feature off (DISABLE_CLIENTS, DISABLE_SSH)
+#   - may only talk to localhost, the VPS and Tailscale's DNS (IPAddressAllow); newt.nft
+#     then narrows localhost to Forge's port 8080, so a hijacked Newt can't reach
+#     Postgres, kiwix, the local models or anything else on the box or the LAN. The unit
+#     loads newt.nft itself (ExecStartPre, as root), so the rule is always in place before
+#     Newt runs: nftables.service only reads /etc/nftables.conf, and ufw (L1) never
+#     flushes other tables.
+#   - sees no /home, no /mnt/storage, a read-only system and a private /tmp
+# Replace VPS_PUBLIC_IP below (README step 4 does it with sed).
+[Unit]
+Description=Newt (Pangolin connector for public Forge)
+Wants=network-online.target
+After=network-online.target forge.service
+
+[Service]
+Type=simple
+User=newt
+Group=newt
+# Root-only (600) file with NEWT_ID, NEWT_SECRET and PANGOLIN_ENDPOINT; systemd reads it
+# before dropping to User=, so the newt user itself can't read it back.
+EnvironmentFile=/etc/newt/newt.env
+Environment=DISABLE_CLIENTS=true
+Environment=DISABLE_SSH=true
+Environment=LOG_LEVEL=INFO
+ExecStartPre=+/usr/sbin/nft -f /etc/nftables.d/newt.nft
+ExecStart=/usr/local/bin/newt
+Restart=always
+RestartSec=2
+UMask=0077
+
+# Network: localhost (Forge, the local DNS stub), the VPS, Tailscale MagicDNS.
+IPAddressDeny=any
+IPAddressAllow=localhost VPS_PUBLIC_IP 100.100.100.100
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+
+# Sandbox
+CapabilityBoundingSet=
+AmbientCapabilities=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+InaccessiblePaths=-/mnt/storage -/srv -/etc/forge -/var/backups
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+SystemCallErrorNumber=EPERM
+MemoryMax=256M
+TasksMax=128
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,32 @@
+{
+  "label": "main 9bb03ce (before fix 18)",
+  "date": "2026-12-09",
+  "build": "Release",
+  "tool": "scripts/bench.py",
+  "runs": 5,
+  "suites": {
+    "upstream_stall": {
+      "n": 81,
+      "avg_ms": 205.251,
+      "p50_ms": 0.397,
+      "p95_ms": 0.632,
+      "p99_ms": 3.232,
+      "max_ms": 12003.936,
+      "stub_delay_s": 6.0,
+      "answers": {
+        "weather_502": 3,
+        "fx_200": 1
+      }
+    }
+  },
+  "spread": {
+    "upstream_stall.max_ms": {
+      "min": 6011.895,
+      "max": 17007.656
+    },
+    "upstream_stall.p99_ms": {
+      "min": 0.652,
+      "max": 6000.559
+    }
+  }
+}

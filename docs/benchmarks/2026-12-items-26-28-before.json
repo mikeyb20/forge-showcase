@@ -1,0 +1,33 @@
+{
+  "label": "before1",
+  "date": "2026-12-09",
+  "build": "Release",
+  "tool": "scripts/bench.py",
+  "runs": 3,
+  "suites": {
+    "github_rss_stall": {
+      "n": 84,
+      "avg_ms": 178.993,
+      "p50_ms": 0.288,
+      "p95_ms": 0.743,
+      "p99_ms": 1.992,
+      "max_ms": 15007.164,
+      "stub_delay_s": 6.0,
+      "answers": {
+        "github_502": 1,
+        "rss_add_502": 1,
+        "focus_502": 1
+      }
+    }
+  },
+  "spread": {
+    "github_rss_stall.max_ms": {
+      "min": 11004.346,
+      "max": 16006.126
+    },
+    "github_rss_stall.p99_ms": {
+      "min": 1.562,
+      "max": 2.004
+    }
+  }
+}

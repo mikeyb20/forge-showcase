@@ -1,0 +1,89 @@
+{"id": "site-1", "message": "take me to my calendar", "group": "site", "skill": "navigate", "args": {"page": {"eq": "calendar"}}}
+{"id": "site-2", "message": "open music", "group": "site", "skill": "navigate", "args": {"page": {"eq": "music"}}}
+{"id": "site-3", "message": "how do I upload a file?", "group": "site", "skill": "explain", "args": {"topic": {"eq": "upload_files"}}}
+{"id": "site-4", "message": "how can I share a folder with my brother", "group": "site", "skill": "explain", "args": {"topic": {"eq": "share_folder"}}}
+{"id": "site-5", "message": "show my unread notifications", "group": "site", "skill": "unread_notifications"}
+{"id": "site-6", "message": "mark all my notifications as read", "group": "site", "skill": "mark_notifications_read"}
+{"id": "site-7", "message": "what can you do?", "group": "site", "skill": "help"}
+{"id": "site-8", "message": "search everything for invoice", "group": "site", "skill": "search", "args": {"query": {"contains": "invoice"}}}
+{"id": "site-9", "message": "go to settings", "group": "site", "skill": "navigate", "args": {"page": {"eq": "settings"}}}
+{"id": "cal-1", "message": "what's on my schedule this week", "group": "calendar", "skill": "list_events"}
+{"id": "cal-2", "message": "remind me to call mom tomorrow at 3pm", "group": "calendar", "skill": "create_event", "args": {"start_local": {"prefix": "2026-11-23T15:00"}}}
+{"id": "cal-3", "message": "dentist appointment on friday at 9:30 for an hour", "group": "calendar", "skill": "create_event", "args": {"start_local": {"prefix": "2026-11-27T09:30"}, "duration_minutes": {"eq": 60}}}
+{"id": "cal-4", "message": "cancel the dentist appointment", "group": "calendar", "skill": "delete_event", "args": {"title": {"contains": "dentist"}}}
+{"id": "cal-5", "message": "do I have anything today?", "group": "calendar", "skill": "list_events"}
+{"id": "cal-6", "message": "add golf with Dave on saturday at 8am", "group": "calendar", "skill": "create_event", "args": {"start_local": {"prefix": "2026-11-28T08:00"}, "title": {"contains": "golf"}}}
+{"id": "cal-7", "message": "what's coming up in the next two weeks", "group": "calendar", "skill": "list_events", "args": {"days": {"one_of": [14, 15]}}}
+{"id": "cal-8", "message": "delete the golf event", "group": "calendar", "skill": "delete_event", "args": {"title": {"contains": "golf"}}}
+{"id": "notes-1", "message": "make a note called groceries with milk and eggs", "group": "notes", "skill": "create_note", "args": {"title": {"contains": "groceries"}}}
+{"id": "notes-2", "message": "show my latest notes", "group": "notes", "skill": "list_notes"}
+{"id": "notes-3", "message": "delete my groceries note", "group": "notes", "skill": "delete_note", "args": {"title": {"contains": "groceries"}}}
+{"id": "notes-4", "message": "find my notes about taxes", "group": "notes", "skill": "search_notes", "args": {"query": {"contains": "tax"}}, "also_ok": ["search"]}
+{"id": "notes-5", "message": "save an idea: a widget that shows the moon phase", "group": "notes", "skill": "create_note", "args": {"kind": {"eq": "idea"}}}
+{"id": "notes-6", "message": "what's in my inbox", "group": "notes", "skill": "list_notes", "args": {"state": {"eq": "inbox"}}}
+{"id": "notes-7", "message": "find my bookmark about sourdough", "group": "notes", "skill": "search_notes", "args": {"query": {"contains": "sourdough"}, "kind": {"eq": "bookmark"}}}
+{"id": "notes-8", "message": "list my how-to notes", "group": "notes", "skill": "list_notes", "args": {"kind": {"eq": "howto"}}}
+{"id": "files-1", "message": "what files did I add recently", "group": "files", "skill": "recent_files"}
+{"id": "files-2", "message": "how much storage am I using", "group": "files", "skill": "storage_status"}
+{"id": "files-3", "message": "where are the library packs kept", "group": "files", "skill": "where_is", "args": {"thing": {"contains": "library"}}}
+{"id": "files-4", "message": "where are the backups", "group": "files", "skill": "where_is", "args": {"thing": {"contains": "backup"}}}
+{"id": "files-5", "message": "show me my newest uploads", "group": "files", "skill": "recent_files"}
+{"id": "files-6", "message": "is the disk getting full", "group": "files", "skill": "storage_status", "also_ok": ["widget_data"]}
+{"id": "files-7", "message": "where do the AI models live on the server", "group": "files", "skill": "where_is", "args": {"thing": {"contains": "model"}}}
+{"id": "files-8", "message": "how much space is left", "group": "files", "skill": "storage_status", "also_ok": ["widget_data"]}
+{"id": "music-1", "message": "play Abbey Road", "group": "music", "skill": "play_music", "args": {"query": {"contains": "abbey road"}}}
+{"id": "music-2", "message": "play my workout playlist", "group": "music", "skill": "play_music", "args": {"what": {"eq": "playlist"}, "query": {"contains": "workout"}}}
+{"id": "music-3", "message": "pause the music", "group": "music", "skill": "music_control", "args": {"action": {"eq": "pause"}}}
+{"id": "music-4", "message": "skip this song", "group": "music", "skill": "music_control", "args": {"action": {"eq": "next"}}}
+{"id": "music-5", "message": "what song is this", "group": "music", "skill": "now_playing"}
+{"id": "music-6", "message": "resume playback", "group": "music", "skill": "music_control", "args": {"action": {"eq": "resume"}}}
+{"id": "music-7", "message": "play the song Bohemian Rhapsody", "group": "music", "skill": "play_music", "args": {"what": {"eq": "track"}, "query": {"contains": "bohemian"}}}
+{"id": "music-8", "message": "what's playing right now", "group": "music", "skill": "now_playing"}
+{"id": "todos-1", "message": "what's on my to-do list", "group": "todos", "skill": "list_todos"}
+{"id": "todos-2", "message": "add buy furnace filter to my to-dos", "group": "todos", "skill": "add_todo", "args": {"text": {"contains": "furnace filter"}}}
+{"id": "todos-3", "message": "I finished the furnace filter", "group": "todos", "skill": "done_todo", "args": {"text": {"contains": "furnace"}}}
+{"id": "todos-4", "message": "put renew passport on my list", "group": "todos", "skill": "add_todo", "args": {"text": {"contains": "passport"}}}
+{"id": "todos-5", "message": "mark renew passport as done", "group": "todos", "skill": "done_todo", "args": {"text": {"contains": "passport"}}}
+{"id": "todos-6", "message": "show my open to-dos", "group": "todos", "skill": "list_todos"}
+{"id": "todos-7", "message": "add a to-do: call the plumber", "group": "todos", "skill": "add_todo", "args": {"text": {"contains": "plumber"}}}
+{"id": "todos-8", "message": "what do I still have to do", "group": "todos", "skill": "list_todos"}
+{"id": "num-1", "message": "what's 15% of 80", "group": "numbers", "skill": "calculate", "args": {"expression": {"contains": "80"}}}
+{"id": "num-2", "message": "convert 100 US dollars to Canadian", "group": "numbers", "skill": "exchange_rate", "args": {"from": {"eq": "USD"}, "amount": {"eq": 100}}}
+{"id": "num-3", "message": "graph y = x^2", "group": "numbers", "skill": "calculator_open", "args": {"mode": {"eq": "graph"}}}
+{"id": "num-4", "message": "what is the square root of 2 times pi", "group": "numbers", "skill": "calculate", "args": {"expression": {"contains": "sqrt"}}}
+{"id": "num-5", "message": "how many euros is 50 CAD", "group": "numbers", "skill": "exchange_rate", "args": {"from": {"eq": "CAD"}, "to": {"eq": "EUR"}}}
+{"id": "num-6", "message": "plot sin(x) and cos(x)", "group": "numbers", "skill": "calculator_open", "args": {"mode": {"eq": "graph"}}}
+{"id": "num-7", "message": "what's 60 mph in km/h", "group": "numbers", "skill": "calculate", "args": {"expression": {"contains": "60"}}}
+{"id": "num-8", "message": "what's the US dollar rate today", "group": "numbers", "skill": "exchange_rate", "args": {"from": {"eq": "USD"}}, "also_ok": ["widget_data"]}
+{"id": "proj-1", "message": "open today's brief", "group": "projects", "skill": "todays_brief"}
+{"id": "proj-2", "message": "how are my projects going", "group": "projects", "skill": "project_status"}
+{"id": "proj-3", "message": "what's the status of forge", "group": "projects", "skill": "project_status", "args": {"name": {"contains": "forge"}}}
+{"id": "proj-4", "message": "show me the daily report", "group": "projects", "skill": "todays_brief"}
+{"id": "proj-5", "message": "what's the next step on arcane bastion", "group": "projects", "skill": "project_status", "args": {"name": {"contains": "bastion"}}}
+{"id": "proj-6", "message": "read me this morning's brief", "group": "projects", "skill": "todays_brief"}
+{"id": "proj-7", "message": "project status", "group": "projects", "skill": "project_status"}
+{"id": "proj-8", "message": "where am I on arc_os", "group": "projects", "skill": "project_status", "args": {"name": {"contains": "arc"}}}
+{"id": "lib-1", "message": "look up photosynthesis in the library", "group": "library", "skill": "library_search", "args": {"query": {"contains": "photosynthesis"}}, "also_ok": ["open_article"]}
+{"id": "lib-2", "message": "open the wikipedia article on Canada", "group": "library", "skill": "open_article", "args": {"title": {"contains": "canada"}}}
+{"id": "lib-3", "message": "search the offline library for bread recipes", "group": "library", "skill": "library_search", "args": {"query": {"contains": "bread"}}}
+{"id": "lib-4", "message": "find something about the French Revolution in wikipedia", "group": "library", "skill": "library_search", "args": {"query": {"contains": "french revolution"}}, "also_ok": ["open_article"]}
+{"id": "lib-5", "message": "open the article Black hole", "group": "library", "skill": "open_article", "args": {"title": {"contains": "black hole"}}}
+{"id": "lib-6", "message": "what does the library have on first aid", "group": "library", "skill": "library_search", "args": {"query": {"contains": "first aid"}}}
+{"id": "lib-7", "message": "read the wikipedia page for Toronto", "group": "library", "skill": "open_article", "args": {"title": {"contains": "toronto"}}}
+{"id": "lib-8", "message": "search wikipedia for volcanoes", "group": "library", "skill": "library_search", "args": {"query": {"contains": "volcano"}}}
+{"id": "look-1", "message": "switch to dark mode", "group": "appearance", "skill": "set_theme", "args": {"mode": {"eq": "dark"}}}
+{"id": "look-2", "message": "use the night forge theme", "group": "appearance", "skill": "set_theme", "args": {"theme": {"eq": "night-forge"}}}
+{"id": "look-3", "message": "change the font to OpenDyslexic", "group": "appearance", "skill": "set_font", "args": {"font": {"eq": "opendyslexic"}}}
+{"id": "look-4", "message": "make it light mode", "group": "appearance", "skill": "set_theme", "args": {"mode": {"eq": "light"}}}
+{"id": "look-5", "message": "use the Atkinson font", "group": "appearance", "skill": "set_font", "args": {"font": {"eq": "atkinson"}}}
+{"id": "look-6", "message": "switch to the graphite amber colours", "group": "appearance", "skill": "set_theme", "args": {"theme": {"eq": "graphite-amber"}}}
+{"id": "look-7", "message": "follow my system's light or dark setting", "group": "appearance", "skill": "set_theme", "args": {"mode": {"eq": "system"}}}
+{"id": "look-8", "message": "go back to the normal font", "group": "appearance", "skill": "set_font", "args": {"font": {"one_of": ["inter", "system"]}}}
+{"id": "dash-1", "message": "what's the weather", "group": "dashboard", "skill": "widget_data", "args": {"widget": {"eq": "weather"}}}
+{"id": "dash-2", "message": "how busy is the server", "group": "dashboard", "skill": "widget_data", "args": {"widget": {"eq": "system"}}}
+{"id": "dash-3", "message": "when was the last backup", "group": "dashboard", "skill": "widget_data", "args": {"widget": {"eq": "backup"}}}
+{"id": "dash-4", "message": "show the exchange rates widget", "group": "dashboard", "skill": "widget_data", "args": {"widget": {"eq": "rates"}}}
+{"id": "dash-5", "message": "weather in Ottawa", "group": "dashboard", "skill": "widget_data", "args": {"widget": {"eq": "weather"}, "location": {"contains": "ottawa"}}}
+{"id": "dash-6", "message": "what's the CPU and memory use", "group": "dashboard", "skill": "widget_data", "args": {"widget": {"eq": "system"}}}
+{"id": "dash-7", "message": "is it going to rain today", "group": "dashboard", "skill": "widget_data", "args": {"widget": {"eq": "weather"}}}
+{"id": "dash-8", "message": "did last night's backup run", "group": "dashboard", "skill": "widget_data", "args": {"widget": {"eq": "backup"}}}

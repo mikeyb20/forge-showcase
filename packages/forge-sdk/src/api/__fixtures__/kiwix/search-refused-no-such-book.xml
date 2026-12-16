@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8">
+<error>Invalid request</error>
+<detail>The requested URL "/kiwix/search?pattern=water&format=xml&books.name=wikimed_en_test" is not a valid request.</detail>
+<detail>No such book: wikimed_en_test</detail>

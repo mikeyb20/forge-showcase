@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:dc="http://purl.org/dc/terms/"
+      xmlns:opds="https://specs.opds.io/opds-1.2"
+      xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">
+  <id>59307bca-0f55-1e16-488a-ac6c832f5504</id>
+
+  <link rel="self"
+        href="/kiwix/catalog/v2/entries"
+        type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <link rel="start"
+        href="/kiwix/catalog/v2/root.xml"
+        type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link rel="up"
+        href="/kiwix/catalog/v2/root.xml"
+        type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+
+  <title>All Entries</title>
+  <updated>2026-12-08T20:51:18Z</updated>
+
+  <entry>
+    <id>urn:uuid:bfcc09fb-3f74-e872-0233-37c19040ceeb</id>
+    <title>Medical encyclopedia</title>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <summary>WikiMed</summary>
+    <language>eng</language>
+    <name>wikimed_en_test</name>
+    <flavour></flavour>
+    <category>wikipedia</category>
+    <tags>_category:wikipedia;medicine;_ftindex:yes;_ftindex:yes;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>3</articleCount>
+    <mediaCount>1</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/kiwix/catalog/v2/illustration/bfcc09fb-3f74-e872-0233-37c19040ceeb/?size=48"
+          type="text/plain;charset=utf-8;width=48;height=48;scale=1"/>
+    <link type="text/html" href="/kiwix/content/wikimed_en_test_maxi_2026-12" />
+    <author>
+      <name>Test</name>
+    </author>
+    <publisher>
+      <name>Forge tests</name>
+    </publisher>
+    <dc:issued>2026-12-08T00:00:00Z</dc:issued>
+    
+  </entry>
+</feed>

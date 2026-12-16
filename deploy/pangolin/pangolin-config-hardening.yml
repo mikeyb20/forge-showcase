@@ -1,0 +1,28 @@
+# Pangolin settings on the VPS (deploy/pangolin/README.md, step 2).
+# Merge these keys into /opt/pangolin/config/config.yml (keep everything the installer
+# wrote), then: cd /opt/pangolin && sudo docker compose restart pangolin
+# Key names from docs.pangolin.net/self-host/advanced/config-file (checked 2026-12-13).
+app:
+  # Failed Pangolin dashboard logins go to the log, so CrowdSec can see them.
+  log_failed_attempts: true
+  telemetry:
+    anonymous_usage: false
+
+server:
+  # Dashboard sign-ins last 12 h instead of the 30-day default.
+  dashboard_session_length_hours: 12
+
+flags:
+  # Nobody can make a Pangolin account or organisation without your invite.
+  disable_signup_without_invite: true
+  disable_user_create_org: true
+  # Only the one HTTP resource; no raw TCP/UDP ports on the VPS.
+  allow_raw_resources: false
+  # No API keys for the Pangolin integration API.
+  enable_integration_api: false
+
+gerbil:
+  # Pangolin's default tunnel range 100.89.137.0/20 sits inside 100.64.0.0/10, the range
+  # Tailscale uses on the same VPS. A private range keeps the two apart. Set it BEFORE
+  # you add the homebox site (README step 2); changing it later means re-adding the site.
+  subnet_group: 10.89.128.0/20

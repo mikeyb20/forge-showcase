@@ -1,0 +1,6 @@
+leak:CRYPTO_zalloc
+leak:CRYPTO_strdup
+leak:CRYPTO_strndup
+leak:OPENSSL_sk_deep_copy
+leak:ERR_vset_error
+leak:libcrypto.so

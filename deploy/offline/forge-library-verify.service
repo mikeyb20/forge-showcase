@@ -1,0 +1,15 @@
+# Monthly checksum check of the live library and its copy on the backup drive.
+# A failure shows in `systemctl status forge-library-verify` and the journal.
+[Unit]
+Description=Verify offline library checksums (live and backup copy)
+RequiresMountsFor=/srv /mnt/storage
+
+[Service]
+Type=oneshot
+User=homebox
+Group=homebox
+Environment=FORGE_REPO=/home/forge/code/forge
+ExecStart=/bin/bash -c '"$FORGE_REPO"/scripts/library.sh verify /srv/library'
+ExecStart=/bin/bash -c '"$FORGE_REPO"/scripts/library.sh verify /mnt/storage/forge-backup/library'
+Nice=10
+IOSchedulingClass=idle

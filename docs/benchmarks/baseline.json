@@ -1,0 +1,98 @@
+{
+  "label": "before",
+  "date": "2026-12-09",
+  "build": "Release",
+  "tool": "scripts/bench.py",
+  "suites": {
+    "connections": {
+      "n": 6400,
+      "avg_ms": 2.892,
+      "p50_ms": 2.527,
+      "p95_ms": 6.088,
+      "p99_ms": 8.479,
+      "max_ms": 19.586,
+      "clients": 16,
+      "rps": 5402.3
+    },
+    "login": {
+      "n": 8,
+      "avg_ms": 448.767,
+      "p50_ms": 454.64,
+      "p95_ms": 489.778,
+      "p99_ms": 489.778,
+      "max_ms": 489.778
+    },
+    "login_stall": {
+      "n": 85,
+      "avg_ms": 27.321,
+      "p50_ms": 0.383,
+      "p95_ms": 431.829,
+      "p99_ms": 477.926,
+      "max_ms": 487.996
+    },
+    "upload": {
+      "small": {
+        "n": 20,
+        "avg_ms": 2.499,
+        "p50_ms": 2.391,
+        "p95_ms": 2.989,
+        "p99_ms": 4.002,
+        "max_ms": 4.002,
+        "mb_per_s": 3.91
+      },
+      "large": {
+        "n": 3,
+        "avg_ms": 56.269,
+        "p50_ms": 54.24,
+        "p95_ms": 67.332,
+        "p99_ms": 67.332,
+        "max_ms": 67.332,
+        "mb_per_s": 177.72
+      }
+    },
+    "media": {
+      "stream_status": 200,
+      "range_status": 206,
+      "full": {
+        "n": 20,
+        "avg_ms": 1.167,
+        "p50_ms": 1.086,
+        "p95_ms": 1.651,
+        "p99_ms": 1.876,
+        "max_ms": 1.876
+      },
+      "range_64k": {
+        "n": 20,
+        "avg_ms": 0.817,
+        "p50_ms": 0.789,
+        "p95_ms": 1.119,
+        "p99_ms": 1.252,
+        "max_ms": 1.252
+      }
+    },
+    "download": {
+      "n": 20,
+      "avg_ms": 1.129,
+      "p50_ms": 1.079,
+      "p95_ms": 1.351,
+      "p99_ms": 1.475,
+      "max_ms": 1.475,
+      "statuses": {
+        "200": 20
+      },
+      "bytes_sent": 20971520,
+      "etag": false
+    },
+    "websocket": {
+      "n": 20,
+      "avg_ms": 0.853,
+      "p50_ms": 0.826,
+      "p95_ms": 0.939,
+      "p99_ms": 1.927,
+      "max_ms": 1.927
+    }
+  },
+  "commit": "835859f",
+  "host": "Claude cloud container, 4 vCPU, Postgres 16 local",
+  "note": "Recorded on main before the 2026-12-09 audit fixes. scripts/bench.py; python client, so req/s is client-bound (see the audit note for ab numbers)."
+}

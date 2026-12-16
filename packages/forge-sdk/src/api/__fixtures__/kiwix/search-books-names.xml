@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/"
+     xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Search: water</title>
+    <link>/kiwix/search?pattern=water&amp;books.name=wikimed_en_test&amp;books.name=wikivoyage_en_test&amp;format=xml&amp;start=1&amp;pageLength=25</link>
+    <description>Search result for water</description>
+    <opensearch:totalResults>4</opensearch:totalResults>
+    <opensearch:startIndex>1</opensearch:startIndex>
+    <opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+    <atom:link rel="search" type="application/opensearchdescription+xml" href="/kiwix/search/searchdescription.xml"/>
+    <opensearch:Query role="request"
+      searchTerms="water"
+      startIndex="1"
+      count="25"
+    />
+    <item>
+      <title>Water travel</title>
+      <link>/kiwix/content/wikivoyage_en_test/water.html</link>
+        <description><b>Water</b> is wet and travel. <b>Water</b> <b>water</b> <b>water</b>....</description>
+        <book>
+          <title>Wikivoyage</title>
+        </book>
+        <wordCount>8</wordCount>
+    </item>
+    <item>
+      <title>Water fever</title>
+      <link>/kiwix/content/wikimed_en_test/water.html</link>
+        <description><b>Water</b> is wet and fever. <b>Water</b> <b>water</b> <b>water</b>....</description>
+        <book>
+          <title>WikiMed</title>
+        </book>
+        <wordCount>8</wordCount>
+    </item>
+    <item>
+      <title>WikiMed</title>
+      <link>/kiwix/content/wikimed_en_test/index.html</link>
+        <description>WikiMed main The fever <b>water</b> cycle article. <b>Water</b> evaporates....</description>
+        <book>
+          <title>WikiMed</title>
+        </book>
+        <wordCount>9</wordCount>
+    </item>
+    <item>
+      <title>Wikivoyage</title>
+      <link>/kiwix/content/wikivoyage_en_test/index.html</link>
+        <description>Wikivoyage main The travel <b>water</b> cycle article. <b>Water</b> evaporates....</description>
+        <book>
+          <title>Wikivoyage</title>
+        </book>
+        <wordCount>9</wordCount>
+    </item>
+  </channel>
+</rss>

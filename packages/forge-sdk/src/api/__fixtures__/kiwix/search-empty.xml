@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/"
+     xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Search: zzzzqq</title>
+    <link>/kiwix/search?pattern=zzzzqq&amp;books.filter.lang=eng&amp;format=xml&amp;start=1&amp;pageLength=25</link>
+    <description>Search result for zzzzqq</description>
+    <opensearch:totalResults>0</opensearch:totalResults>
+    <opensearch:startIndex>1</opensearch:startIndex>
+    <opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+    <atom:link rel="search" type="application/opensearchdescription+xml" href="/kiwix/search/searchdescription.xml"/>
+    <opensearch:Query role="request"
+      searchTerms="zzzzqq"
+      language="eng"
+      startIndex="1"
+      count="25"
+    />
+    
+  </channel>
+</rss>

@@ -1,0 +1,60 @@
+# Forge assistant: llama-server (llama.cpp, Vulkan) in ROUTER mode on localhost only. The request's
+# "model" picks a model from the preset; it loads on first use, one in GPU memory at a time.
+# Prepare as the Forge user first:  scripts/llm.sh fetch   (writes ~/opt/forge-llm/llm-models.ini)
+# Install: sudo cp deploy/assistant/forge-llm.service /etc/systemd/system/ && sudo systemctl daemon-reload \
+#          && sudo systemctl enable --now forge-llm
+# Check:   scripts/llm.sh smoke
+# Only Forge talks to it (assistant_llm_url in server.conf); never publish this port. See docs/assistant.md.
+[Unit]
+Description=Forge assistant LLM (llama-server router mode, Vulkan)
+After=network.target
+# Model on the /srv NVMe (docs/offline.md, Storage on homebox).
+RequiresMountsFor=/srv/models
+
+[Service]
+Type=simple
+# The account Forge runs as on the Forge box (homebox).
+User=homebox
+Group=homebox
+# GPU access (/dev/dri/renderD128) without adding the user to these groups.
+SupplementaryGroups=render video
+# Same flags as `scripts/llm.sh run`, with absolute paths so the unit does not depend on
+# which branch the repo checkout is on. `current` is the symlink `llm.sh fetch` maintains;
+# llm-models.ini is the preset it writes (-ngl 99, -c 8192, --parallel 2 per model).
+# --models-max 1: one model on the 12 GB card at a time (Michael's pick, 2026-12-09).
+ExecStart=/home/forge/opt/forge-llm/current/llama-server \
+    --models-preset /home/forge/opt/forge-llm/llm-models.ini --models-max 1 \
+    --host 127.0.0.1 --port 8091 --jinja --no-webui --metrics
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+# H9: of the home folder, only the llama.cpp builds and the preset stay visible (read-only);
+# SSH keys, browser profiles and documents are hidden. The personal drive is hidden too.
+TemporaryFileSystem=/home:ro
+BindReadOnlyPaths=/home/forge/opt/forge-llm
+TemporaryFileSystem=/mnt:ro
+# Vulkan's shader cache, now that the home folder is read-only.
+CacheDirectory=forge-llm
+Environment=XDG_CACHE_HOME=/var/cache/forge-llm
+# Answers Forge on localhost only and never dials out (models are fetched by llm.sh, not here).
+IPAddressDeny=any
+IPAddressAllow=localhost
+CapabilityBoundingSet=
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

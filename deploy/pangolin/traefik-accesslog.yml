@@ -1,0 +1,26 @@
+# Traefik access log on the VPS (deploy/pangolin/README.md, step 3).
+# Merge this block into /opt/pangolin/config/traefik/traefik_config.yml. If an accessLog
+# block is already there (the CrowdSec install adds one), replace it with this one; keep
+# filePath as it is, CrowdSec reads that file.
+#
+# Why: Forge still accepts ?token=<login token> on media URLs (<audio>/<img> src), and a
+# query string is written to the log by default. Dropping query parameters keeps login
+# tokens out of the VPS's disk. Headers (Authorization, Cookie) are dropped too.
+# Options from doc.traefik.io .../observability/logs-and-accesslogs (v3.6 to v3.8, checked
+# 2026-12-13): queryParameters.defaultMode is keep|drop and needs Traefik v3.6 or later.
+# Check: docker exec traefik traefik version
+# Prove it: README step 3 greps the log for "token=" after playing a song.
+accessLog:
+  filePath: /var/log/traefik/access.log
+  format: json
+  bufferingSize: 100
+  fields:
+    defaultMode: keep
+    names:
+      ClientUsername: drop
+    headers:
+      defaultMode: drop
+      names:
+        User-Agent: keep
+    queryParameters:
+      defaultMode: drop

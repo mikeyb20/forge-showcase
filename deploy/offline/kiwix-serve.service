@@ -1,0 +1,54 @@
+# Offline library: kiwix-serve reading the ZIMs on the library drive.
+# Install: sudo cp deploy/offline/kiwix-serve.service /etc/systemd/system/ && sudo systemctl enable --now kiwix-serve
+# Listens on localhost only; publish it at /kiwix/ with
+#   sudo tailscale serve --bg --set-path /kiwix http://127.0.0.1:8090/kiwix
+# (or through Caddy). Forge's own Library page owns /library (F-40, D-76). See docs/offline.md.
+[Unit]
+Description=Forge offline library (kiwix-serve)
+After=local-fs.target
+# Wait for the library drive; edit to match LIBRARY_ROOT.
+RequiresMountsFor=/srv/library
+
+[Service]
+Type=simple
+# A throwaway user made fresh at each start (H9): kiwix only reads the ZIMs, so it needs no
+# account of its own and can't write anywhere outside its private /tmp.
+DynamicUser=yes
+Environment=LIBRARY_ROOT=/srv/library
+ExecStart=/usr/local/bin/kiwix-serve --address=127.0.0.1 --port=8090 \
+    --urlRootLocation=/kiwix --library --monitorLibrary ${LIBRARY_ROOT}/library.xml
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadOnlyPaths=/srv/library
+PrivateTmp=yes
+# The library may sit on the personal drive (/srv/library -> /mnt/storage/library on
+# homebox): hide the rest of that drive.
+TemporaryFileSystem=/mnt:ro
+BindReadOnlyPaths=-/mnt/storage/library
+# Talks only to localhost (Forge, tailscale serve, Caddy); never dials out.
+IPAddressDeny=any
+IPAddressAllow=localhost
+CapabilityBoundingSet=
+PrivateDevices=yes
+ProtectProc=invisible
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+# AF_NETLINK: kiwix-serve calls getifaddrs() at start to check --address; without it it exits
+# "IP address is not available on this system: 127.0.0.1" (seen on homebox 2026-12-14).
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target

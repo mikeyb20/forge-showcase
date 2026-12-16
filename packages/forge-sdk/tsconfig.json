@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "tsBuildInfoFile": "./node_modules/.tmp/sdk.tsbuildinfo",
+    "types": [],
+    // fetch, AbortSignal, URLSearchParams and timers exist on every target
+    // (browser, React Native, Node 18+). Using DOM-only globals such as
+    // window/document is still blocked by scripts/check-sdk-invariants.sh.
+    "lib": ["ES2022", "DOM"]
+  },
+  "include": ["src/**/*"]
+}

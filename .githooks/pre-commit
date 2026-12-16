@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Refuse a commit that adds an API key, token or private key (optional; turn on once per clone):
+#   git config core.hooksPath .githooks
+# Runs gitleaks on the staged changes when it is installed, and always Forge's own pattern
+# check (scripts/security/check-secrets.py --staged). False positive: git commit --no-verify,
+# then add the string to .gitleaks.toml and ALLOW in check-secrets.py.
+set -uo pipefail
+repo=$(git rev-parse --show-toplevel)
+rc=0
+gl=$(command -v gitleaks || true)
+[[ -z $gl && -x $HOME/.local/bin/gitleaks ]] && gl=$HOME/.local/bin/gitleaks
+if [[ -n $gl ]]; then
+  if "$gl" git --help >/dev/null 2>&1; then
+    "$gl" git --pre-commit --staged --redact --no-banner --config "$repo/.gitleaks.toml" "$repo" || rc=1
+  else
+    "$gl" protect --staged --redact --no-banner --config "$repo/.gitleaks.toml" --source "$repo" || rc=1
+  fi
+fi
+python3 "$repo/scripts/security/check-secrets.py" --staged --repo "$repo" || rc=1
+exit $rc

@@ -1,0 +1,24 @@
+# gitleaks config for Forge: the default rules plus Forge's own token format, minus the
+# strings below that look like keys but are not (checked 2026-12-14, all from docs/tests).
+# scripts/security/check-secrets.py keeps the same list in ALLOW.
+title = "forge"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "forge-api-token"
+description = "Forge personal API token (ApiTokenService: forge_pat_ + 32 random bytes, base64url)"
+regex = '''forge_pat_[A-Za-z0-9_\-]{40,}'''
+keywords = ["forge_pat_"]
+
+[allowlist]
+description = "Known false positives"
+regexes = [
+  '''forge_pat_Ab12Cd''',            # sample token_prefix in docs/api_reference.md
+  '''forge_pat_AbCdEfGhIjKlMnOpQrStUvWxYz0123456789''',  # fake token in ApiTokensSection.test.tsx
+  '''forge_calculator_v1''',         # CALC_STORAGE_KEY, a localStorage key name
+  '''s3cr3t-from-env''',             # server/tests/test_config.cpp test value
+  '''dGhlIHNhbXBsZSBub25jZQ==''',    # RFC 6455 sample Sec-WebSocket-Key ("the sample nonce")
+  '''8f3c2a9e5b7d1f4a6c0e2b8d9f1a3c5e7b9d0f2a4c6e8a1b3d5f7091c2e4a6b8''',  # fake FORGE_TOTP_KEY in server/tests/test_two_step.cpp
+]

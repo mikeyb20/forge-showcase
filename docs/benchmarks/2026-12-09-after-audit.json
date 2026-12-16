@@ -1,0 +1,98 @@
+{
+  "label": "after",
+  "date": "2026-12-09",
+  "build": "Release",
+  "tool": "scripts/bench.py",
+  "suites": {
+    "connections": {
+      "n": 6400,
+      "avg_ms": 3.247,
+      "p50_ms": 2.77,
+      "p95_ms": 7.063,
+      "p99_ms": 9.844,
+      "max_ms": 17.992,
+      "clients": 16,
+      "rps": 4822.3
+    },
+    "login": {
+      "n": 8,
+      "avg_ms": 18.4,
+      "p50_ms": 17.944,
+      "p95_ms": 24.696,
+      "p99_ms": 24.696,
+      "max_ms": 24.696
+    },
+    "login_stall": {
+      "n": 84,
+      "avg_ms": 1.508,
+      "p50_ms": 0.427,
+      "p95_ms": 14.481,
+      "p99_ms": 18.895,
+      "max_ms": 26.118
+    },
+    "upload": {
+      "small": {
+        "n": 20,
+        "avg_ms": 2.477,
+        "p50_ms": 2.31,
+        "p95_ms": 3.23,
+        "p99_ms": 3.909,
+        "max_ms": 3.909,
+        "mb_per_s": 3.94
+      },
+      "large": {
+        "n": 3,
+        "avg_ms": 62.412,
+        "p50_ms": 60.774,
+        "p95_ms": 68.138,
+        "p99_ms": 68.138,
+        "max_ms": 68.138,
+        "mb_per_s": 160.23
+      }
+    },
+    "media": {
+      "stream_status": 200,
+      "range_status": 206,
+      "full": {
+        "n": 20,
+        "avg_ms": 1.123,
+        "p50_ms": 1.092,
+        "p95_ms": 1.541,
+        "p99_ms": 1.959,
+        "max_ms": 1.959
+      },
+      "range_64k": {
+        "n": 20,
+        "avg_ms": 0.819,
+        "p50_ms": 0.831,
+        "p95_ms": 1.066,
+        "p99_ms": 1.102,
+        "max_ms": 1.102
+      }
+    },
+    "download": {
+      "n": 20,
+      "avg_ms": 0.671,
+      "p50_ms": 0.654,
+      "p95_ms": 0.92,
+      "p99_ms": 1.369,
+      "max_ms": 1.369,
+      "statuses": {
+        "200": 1,
+        "304": 19
+      },
+      "bytes_sent": 1048576,
+      "etag": true
+    },
+    "websocket": {
+      "n": 20,
+      "avg_ms": 1.008,
+      "p50_ms": 0.981,
+      "p95_ms": 1.25,
+      "p99_ms": 1.837,
+      "max_ms": 1.837
+    }
+  },
+  "commit": "audit branch (session families, OWASP Argon2id, buffered log, ETags)",
+  "host": "Claude cloud container, 4 vCPU, Postgres 16 local"
+}

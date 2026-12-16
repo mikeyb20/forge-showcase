@@ -1,0 +1,9 @@
+{
+  "name": "forge-games-tooling",
+  "private": true,
+  "type": "module",
+  "description": "Headless boot check for game builds (deploy/games/check-game-build.mjs, docs/games.md). Not an npm workspace.",
+  "dependencies": {
+    "playwright-core": "1.62.1"
+  }
+}

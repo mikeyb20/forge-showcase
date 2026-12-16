@@ -1,0 +1,15 @@
+{
+  "name": "forge-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Read-only observation harness + Claude-driven drive + re-runnable Calendar smoke for the Forge web app. Intentionally NOT a root npm workspace (keeps playwright-core out of every install).",
+  "scripts": {
+    "observe": "node web/observe.mjs",
+    "drive": "node web/drive.mjs",
+    "smoke:calendar": "node smoke/calendar.mjs",
+    "smoke:calendar-api": "bash smoke/calendar-api.sh"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.55.0"
+  }
+}

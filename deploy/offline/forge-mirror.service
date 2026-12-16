@@ -1,0 +1,19 @@
+# Nightly copy of the offline library and LLM models from /srv (1 TB NVMe) to the
+# backup drive mounted at /mnt/storage. Copy only; forge-library-verify checks
+# checksums monthly. Forge's own data goes to the same drive through restic
+# (FORGE_BACKUP_DRIVE_REPO in /etc/forge/backup.env), not through this unit.
+# Install: see docs/offline.md, "Storage on homebox". FORGE_REPO is set at install.
+[Unit]
+Description=Copy offline library and models to the backup drive
+RequiresMountsFor=/srv /mnt/storage
+
+[Service]
+Type=oneshot
+User=homebox
+Group=homebox
+Environment=FORGE_REPO=/home/forge/code/forge
+Environment=LIBRARY_MIRROR_VERIFY=0
+ExecStart=/bin/bash -c '"$FORGE_REPO"/scripts/library.sh mirror /srv/library /mnt/storage/forge-backup/library'
+ExecStart=/bin/bash -c 'if [ -d /srv/models ]; then rsync -rt --modify-window=2 --info=stats1 /srv/models/ /mnt/storage/forge-backup/models/; fi'
+Nice=10
+IOSchedulingClass=idle

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:dc="http://purl.org/dc/terms/"
+      xmlns:opds="https://specs.opds.io/opds-1.2"
+      xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">
+  <id>2da18391-79d5-355d-1154-e97a2f747c7b</id>
+
+  <link rel="self"
+        href="/kiwix/catalog/v2/entries"
+        type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <link rel="start"
+        href="/kiwix/catalog/v2/root.xml"
+        type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link rel="up"
+        href="/kiwix/catalog/v2/root.xml"
+        type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+
+  <title>All Entries</title>
+  <updated>2026-12-08T19:48:30Z</updated>
+
+  <entry>
+    <id>urn:uuid:5a0b140b-ffa4-08dd-fa18-f7ebb632c8a9</id>
+    <title>iFixit</title>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <summary>Repair guides</summary>
+    <language>eng</language>
+    <name>ifixit_en_test</name>
+    <flavour></flavour>
+    <category>ifixit</category>
+    <tags>_category:ifixit;repair;_ftindex:yes;_ftindex:yes;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>2</articleCount>
+    <mediaCount>1</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/kiwix/catalog/v2/illustration/5a0b140b-ffa4-08dd-fa18-f7ebb632c8a9/?size=48"
+          type="text/plain;charset=utf-8;width=48;height=48;scale=1"/>
+    <link type="text/html" href="/kiwix/content/ifixit_en_test" />
+    <author>
+      <name>Test</name>
+    </author>
+    <publisher>
+      <name>Forge tests</name>
+    </publisher>
+    <dc:issued>2026-12-08T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://download.example/ifixit_en_test.zim" length="60416" />
+  </entry>
+</feed>

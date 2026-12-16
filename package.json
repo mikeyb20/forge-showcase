@@ -1,0 +1,30 @@
+{
+  "name": "forge",
+  "private": true,
+  "version": "0.0.0",
+  "workspaces": [
+    "packages/*",
+    "frontend",
+    "mobile"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "pretest": "bash scripts/check-sdk-invariants.sh",
+    "test": "npm run test --workspaces --if-present",
+    "postinstall": "node scripts/apply-patches.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^28.1.0",
+    "patch-package": "^8.0.0"
+  },
+  "overrides": {
+    "xcode": {
+      "uuid": "^11.1.0"
+    }
+  },
+  "allowScripts": {
+    "esbuild": true
+  }
+}

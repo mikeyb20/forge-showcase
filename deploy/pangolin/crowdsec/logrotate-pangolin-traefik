@@ -1,0 +1,12 @@
+# /etc/logrotate.d/pangolin-traefik on the VPS (deploy/pangolin/README.md, step 3).
+# Guests' IP addresses live in this log; keep 30 days, as the privacy page says.
+# Based on docs.pangolin.net/self-host/advanced/traefik-log-rotation (rotate 7 there).
+/opt/pangolin/config/traefik/logs/access.log {
+    daily
+    rotate 30
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+}

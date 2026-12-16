@@ -1,0 +1,18 @@
+# Keep the Docker build context small: only server/ source and frontend/dist are needed.
+.git
+**/node_modules
+server/build
+server/build-release
+server/forge-server.log
+**/*.log
+mobile
+packages
+docs
+.claude
+storage
+deploy/.env
+frontend/node_modules
+# Frontend source isn't needed in the image (we COPY the prebuilt frontend/dist),
+# but do NOT ignore frontend/dist itself.
+frontend/src
+frontend/public

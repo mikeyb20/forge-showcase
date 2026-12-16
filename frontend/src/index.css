@@ -1,0 +1,627 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+/* Font choice (F-33): self-hosted, latin 400/700. Browsers only fetch a face once it is used. */
+@import '@fontsource/opendyslexic/latin-400.css';
+@import '@fontsource/opendyslexic/latin-700.css';
+@import '@fontsource/atkinson-hyperlegible/latin-400.css';
+@import '@fontsource/atkinson-hyperlegible/latin-700.css';
+@import '@fontsource-variable/lexend/wght.css';
+
+/* `light:` utilities apply when <html> has the .light class (ThemeContext sets it). */
+@custom-variant light (&:where(.light, .light *));
+
+/* THEME:GENERATED:START — mirror of @forge/sdk design/tokens.ts; edit both, parity enforced by theme-tokens-sync.test.ts */
+@theme {
+  /* Accent */
+  --color-accent: #e08a4a;
+  --color-accent-hover: #e99d64;
+  --color-accent-muted: #e08a4a22;
+  --color-accent-secondary: #8fb0d9;
+  --color-on-accent: #121a26;
+
+  /* Tonal buttons (fix item 52) */
+  --color-tonal: #e08a4a;
+  --color-tonal-hover: #e99d64;
+  --color-on-tonal: #121a26;
+  --color-tonal-border: #e08a4a;
+
+  /* Surfaces */
+  --color-surface-primary: #121a26;
+  --color-surface-secondary: #172131;
+  --color-surface-tertiary: #1e2633;
+  --color-surface-elevated: #263142;
+
+  /* Text */
+  --color-text-primary: #e4e9f0;
+  --color-text-secondary: #a9b6c8;
+  --color-text-muted: #8e9bad;
+  --color-text-inverse: #121a26;
+
+  /* Borders */
+  --color-border-default: #3f4957;
+  --color-border-subtle: #232d3b;
+  --color-border-focus: #e08a4a;
+
+  /* Header */
+  --color-header-fade: #1b365d;
+  --color-header-rule: #e08a4a;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5);
+  --shadow-overlay: 0 25px 50px -12px rgb(0 0 0 / 0.6);
+
+  /* Semantic */
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-info: #3b82f6;
+
+  /* Radii */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+  /* Spacing scale (extends Tailwind defaults) */
+  --spacing-sidebar-expanded: 16rem;
+  --spacing-sidebar-collapsed: 4rem;
+  --spacing-navbar-height: 3.5rem;
+  --spacing-player-height: 4.5rem;
+}
+
+.light {
+  --color-accent: #1b365d;
+  --color-accent-hover: #14294a;
+  --color-accent-muted: #1b365d1f;
+  --color-accent-secondary: #a8561d;
+  --color-on-accent: #ffffff;
+
+  --color-tonal: #1b365d1f;
+  --color-tonal-hover: #1b365d33;
+  --color-on-tonal: #1b365d;
+  --color-tonal-border: #1b365d40;
+
+  --color-surface-primary: #f7f4ef;
+  --color-surface-secondary: #efebe4;
+  --color-surface-tertiary: #e6e1d8;
+  --color-surface-elevated: #ffffff;
+
+  --color-text-primary: #16202e;
+  --color-text-secondary: #4d5b6e;
+  --color-text-muted: #5b6b80;
+  --color-text-inverse: #e4e9f0;
+
+  --color-border-default: #ced3d9;
+  --color-border-subtle: #e8e3da;
+  --color-border-focus: #c26a2b;
+
+  --color-header-fade: #dde4ee;
+  --color-header-rule: #a8561d;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  --shadow-overlay: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}
+
+[data-theme='night-forge'] {
+  --color-accent: #5fd0a5;
+  --color-accent-hover: #7ddcb7;
+  --color-accent-muted: #5fd0a522;
+  --color-accent-secondary: #7eb0ee;
+  --color-on-accent: #08130f;
+
+  --color-tonal: #5fd0a5;
+  --color-tonal-hover: #7ddcb7;
+  --color-on-tonal: #08130f;
+  --color-tonal-border: #5fd0a5;
+
+  --color-surface-primary: #0e1318;
+  --color-surface-secondary: #131a21;
+  --color-surface-tertiary: #19222b;
+  --color-surface-elevated: #212c37;
+
+  --color-text-primary: #dce5ec;
+  --color-text-secondary: #97a6b3;
+  --color-text-muted: #75858f;
+  --color-text-inverse: #0e1318;
+
+  --color-border-default: #2a3744;
+  --color-border-subtle: #1c2630;
+  --color-border-focus: #5fd0a5;
+
+  --color-header-fade: #1a2b40;
+  --color-header-rule: #5fd0a5;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5);
+  --shadow-overlay: 0 25px 50px -12px rgb(0 0 0 / 0.6);
+}
+
+[data-theme='night-forge'].light {
+  --color-accent: #0f7a59;
+  --color-accent-hover: #0b6449;
+  --color-accent-muted: #0f7a591f;
+  --color-accent-secondary: #2f6db5;
+  --color-on-accent: #ffffff;
+
+  --color-tonal: #0f7a591f;
+  --color-tonal-hover: #0f7a5933;
+  --color-on-tonal: #0b6449;
+  --color-tonal-border: #0f7a5940;
+
+  --color-surface-primary: #f5f7f9;
+  --color-surface-secondary: #edf1f4;
+  --color-surface-tertiary: #e3e9ee;
+  --color-surface-elevated: #ffffff;
+
+  --color-text-primary: #14202a;
+  --color-text-secondary: #4f5f6d;
+  --color-text-muted: #5c6b78;
+  --color-text-inverse: #dce5ec;
+
+  --color-border-default: #d3dbe2;
+  --color-border-subtle: #e4e9ee;
+  --color-border-focus: #0f7a59;
+
+  --color-header-fade: #dce8f6;
+  --color-header-rule: #0f7a59;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  --shadow-overlay: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}
+
+[data-theme='graphite-amber'] {
+  --color-accent: #e2a65c;
+  --color-accent-hover: #ebb877;
+  --color-accent-muted: #e2a65c22;
+  --color-accent-secondary: #7fb8b0;
+  --color-on-accent: #1a1510;
+
+  --color-tonal: #e2a65c;
+  --color-tonal-hover: #ebb877;
+  --color-on-tonal: #1a1510;
+  --color-tonal-border: #e2a65c;
+
+  --color-surface-primary: #15171b;
+  --color-surface-secondary: #1b1e23;
+  --color-surface-tertiary: #22262d;
+  --color-surface-elevated: #2b3038;
+
+  --color-text-primary: #e6e2da;
+  --color-text-secondary: #a7a196;
+  --color-text-muted: #8f887d;
+  --color-text-inverse: #15171b;
+
+  --color-border-default: #353a43;
+  --color-border-subtle: #24282f;
+  --color-border-focus: #e2a65c;
+
+  --color-header-fade: #1e3330;
+  --color-header-rule: #e2a65c;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5);
+  --shadow-overlay: 0 25px 50px -12px rgb(0 0 0 / 0.6);
+}
+
+[data-theme='graphite-amber'].light {
+  --color-accent: #94570c;
+  --color-accent-hover: #7a480a;
+  --color-accent-muted: #94570c1f;
+  --color-accent-secondary: #2c7169;
+  --color-on-accent: #ffffff;
+
+  --color-tonal: #94570c1f;
+  --color-tonal-hover: #94570c33;
+  --color-on-tonal: #7a480a;
+  --color-tonal-border: #94570c40;
+
+  --color-surface-primary: #f7f4ef;
+  --color-surface-secondary: #f0ebe3;
+  --color-surface-tertiary: #e7e0d5;
+  --color-surface-elevated: #fffdf9;
+
+  --color-text-primary: #24211c;
+  --color-text-secondary: #5e574d;
+  --color-text-muted: #6e665a;
+  --color-text-inverse: #e6e2da;
+
+  --color-border-default: #ddd5c8;
+  --color-border-subtle: #ebe5da;
+  --color-border-focus: #94570c;
+
+  --color-header-fade: #d9ebe8;
+  --color-header-rule: #94570c;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  --shadow-overlay: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}
+
+[data-theme='dusk-paper'] {
+  --color-accent: #8fc3e4;
+  --color-accent-hover: #a9d2ec;
+  --color-accent-muted: #8fc3e422;
+  --color-accent-secondary: #e0a07c;
+  --color-on-accent: #14202a;
+
+  --color-tonal: #8fc3e4;
+  --color-tonal-hover: #a9d2ec;
+  --color-on-tonal: #14202a;
+  --color-tonal-border: #8fc3e4;
+
+  --color-surface-primary: #1d2127;
+  --color-surface-secondary: #232830;
+  --color-surface-tertiary: #2b313a;
+  --color-surface-elevated: #343b46;
+
+  --color-text-primary: #ece8df;
+  --color-text-secondary: #b0aa9f;
+  --color-text-muted: #959086;
+  --color-text-inverse: #1d2127;
+
+  --color-border-default: #3a414c;
+  --color-border-subtle: #2a3038;
+  --color-border-focus: #8fc3e4;
+
+  --color-header-fade: #3d2e27;
+  --color-header-rule: #8fc3e4;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5);
+  --shadow-overlay: 0 25px 50px -12px rgb(0 0 0 / 0.6);
+}
+
+[data-theme='dusk-paper'].light {
+  --color-accent: #3e6c8c;
+  --color-accent-hover: #335a75;
+  --color-accent-muted: #3e6c8c1f;
+  --color-accent-secondary: #a1603e;
+  --color-on-accent: #ffffff;
+
+  --color-tonal: #3e6c8c1f;
+  --color-tonal-hover: #3e6c8c33;
+  --color-on-tonal: #335a75;
+  --color-tonal-border: #3e6c8c40;
+
+  --color-surface-primary: #f3f0e9;
+  --color-surface-secondary: #f9f7f2;
+  --color-surface-tertiary: #e9e4d9;
+  --color-surface-elevated: #fffdf8;
+
+  --color-text-primary: #2b2823;
+  --color-text-secondary: #5f594f;
+  --color-text-muted: #6d675c;
+  --color-text-inverse: #ece8df;
+
+  --color-border-default: #ddd7ca;
+  --color-border-subtle: #ebe6dc;
+  --color-border-focus: #3e6c8c;
+
+  --color-header-fade: #f2e1d6;
+  --color-header-rule: #3e6c8c;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  --shadow-overlay: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}
+/* THEME:GENERATED:END */
+
+/* THEME:AUX:GENERATED:START — typography + motion mirror of @forge/sdk design/tokens.ts (renderAuxCss); parity enforced by theme-tokens-sync.test.ts. Plain :root (NOT @theme) so Tailwind generates no utilities and existing pixels are unchanged. */
+:root {
+  /* Typography */
+  --font-family-sans: 'Inter Variable', Inter, system-ui, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --line-height-xs: 1rem;
+  --line-height-sm: 1.25rem;
+  --line-height-md: 1.5rem;
+  --line-height-lg: 1.75rem;
+  --line-height-xl: 1.75rem;
+  --line-height-2xl: 2rem;
+  --line-height-3xl: 2.25rem;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+}
+
+[data-font='opendyslexic'] {
+  --font-family-sans: OpenDyslexic, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+[data-font='atkinson'] {
+  --font-family-sans: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+[data-font='lexend'] {
+  --font-family-sans: 'Lexend Variable', Lexend, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+[data-font='system'] {
+  --font-family-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+/* THEME:AUX:GENERATED:END */
+
+/* Base type: the picked self-hosted font (Inter by default) on every page. */
+html {
+  font-family: var(--font-family-sans);
+  -webkit-font-smoothing: antialiased;
+}
+/* Inter's alternates (cv11 single-storey a, ss01 open digits). Other fonts use the same
+   feature tags for different things (OpenDyslexic's ss01 spreads the letters), so only Inter. */
+html:not([data-font]) {
+  font-feature-settings: 'cv11', 'ss01';
+}
+
+/* Forge Deck: scrolling title on the deck's screen. Stopped for reduced motion. */
+@keyframes deck-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+.deck-marquee > span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: deck-marquee 14s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .deck-marquee > span {
+    padding-left: 0;
+    animation: none;
+  }
+}
+
+/* Player bar seek: accent fill up to the play position, thumb on hover/focus. */
+.forge-seek {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 1rem;
+  background: transparent;
+}
+.forge-seek::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    var(--color-accent) var(--seek-pct, 0%),
+    var(--color-border-default) var(--seek-pct, 0%)
+  );
+}
+.forge-seek::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-border-default);
+}
+.forge-seek::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-accent);
+}
+.forge-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  opacity: 0;
+  transition: opacity var(--duration-fast);
+}
+.forge-seek::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-accent);
+  opacity: 0;
+  transition: opacity var(--duration-fast);
+}
+.forge-seek:hover::-webkit-slider-thumb,
+.forge-seek:focus-visible::-webkit-slider-thumb {
+  opacity: 1;
+}
+.forge-seek:hover::-moz-range-thumb,
+.forge-seek:focus-visible::-moz-range-thumb {
+  opacity: 1;
+}
+
+/* Shared Markdown styles (F-16, AC-139, AC-140). Every place that shows
+   Markdown renders through components/ui/Markdown.tsx, which wraps it in .md.
+   Built from theme tokens only; @tailwindcss/typography is not used. */
+.md {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.md > :first-child {
+  margin-top: 0;
+}
+.md > :last-child {
+  margin-bottom: 0;
+}
+.md p,
+.md ul,
+.md ol,
+.md blockquote,
+.md pre,
+.md .md-table-wrap {
+  margin: 0.75em 0;
+}
+.md h1,
+.md h2,
+.md h3,
+.md h4,
+.md h5,
+.md h6 {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+  margin: 1.4em 0 0.5em;
+}
+.md h1 {
+  font-size: 1.6em;
+  font-weight: var(--font-weight-bold);
+}
+.md h2 {
+  font-size: 1.3em;
+}
+.md h3 {
+  font-size: 1.12em;
+}
+.md h4,
+.md h5,
+.md h6 {
+  font-size: 1em;
+}
+.md strong {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+.md a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.md a:hover {
+  color: var(--color-accent-hover);
+}
+.md ul,
+.md ol {
+  padding-left: 1.5em;
+}
+.md ul {
+  list-style: disc;
+}
+.md ol {
+  list-style: decimal;
+}
+.md ul ul {
+  list-style: circle;
+}
+.md li {
+  margin: 0.3em 0;
+}
+.md li::marker {
+  color: var(--color-text-muted);
+}
+.md li > p {
+  margin: 0.3em 0;
+}
+.md code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--color-surface-tertiary);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+.md pre {
+  background: var(--color-surface-tertiary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 8px;
+  padding: 0.75em 1em;
+  overflow-x: auto;
+}
+.md pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.875em;
+}
+.md blockquote {
+  border-left: 3px solid var(--color-border-default);
+  padding-left: 1em;
+  color: var(--color-text-secondary);
+}
+.md hr {
+  border: 0;
+  border-top: 1px solid var(--color-border-subtle);
+  margin: 1.5em 0;
+}
+.md img {
+  max-width: 100%;
+  border-radius: 6px;
+}
+.md-table-wrap {
+  overflow-x: auto;
+}
+.md table {
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+.md th,
+.md td {
+  border: 1px solid var(--color-border-subtle);
+  padding: 0.4em 0.75em;
+  text-align: left;
+}
+.md th {
+  background: var(--color-surface-tertiary);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Chat bubbles: same rules, tighter. */
+.md-compact p,
+.md-compact ul,
+.md-compact ol,
+.md-compact pre,
+.md-compact blockquote {
+  margin: 0.25em 0;
+}
+
+/* Reading layout for reports (AC-139): 17 px, line height 1.7, at most 68
+   characters per line, space between paragraphs, h2 with an accent rule.
+   An average letter is about half an em wide, so 34em holds about 68. */
+.md-reading {
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 34em;
+}
+.md-reading p,
+.md-reading ul,
+.md-reading ol,
+.md-reading blockquote,
+.md-reading pre {
+  margin: 1em 0;
+}
+.md-reading h1 {
+  font-size: 1.75em;
+}
+.md-reading h2 {
+  font-size: 1.35em;
+  color: var(--color-accent);
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--color-border-subtle);
+  margin-top: 1.8em;
+}
+.md-reading h3 {
+  font-size: 1.15em;
+  margin-top: 1.5em;
+}

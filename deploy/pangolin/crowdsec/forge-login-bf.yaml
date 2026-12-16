@@ -1,0 +1,32 @@
+# CrowdSec scenario on the VPS: ban an address that keeps failing Forge logins
+# (deploy/pangolin/README.md, step 6). Copy to /opt/pangolin/config/crowdsec/scenarios/
+# (= /etc/crowdsec/scenarios in the crowdsec container).
+#
+# Reads the Traefik access log through the crowdsecurity/traefik-logs parser, which sets
+# evt.Meta.http_path (query string removed by crowdsecurity/http-logs), http_status,
+# http_verb and source_ip (checked against the crowdsecurity/hub parsers, 2026-12-13).
+# Forge answers a failed login with 401; a per-account lockout answers 429. A refresh with
+# an old cookie also gets 401, which is normal for phones, so /auth/refresh is left out.
+# Forge's own security alert (services/SecurityAlertService) tells admins about the burst.
+type: leaky
+name: forge/login-bf
+description: "Repeated failed logins on Forge"
+filter: >-
+  evt.Meta.log_type == 'http_access-log' &&
+  evt.Meta.http_verb == 'POST' &&
+  evt.Meta.http_path startsWith '/api/v1/auth/' &&
+  evt.Meta.http_path != '/api/v1/auth/refresh' &&
+  evt.Meta.http_status in ['401', '429']
+groupby: evt.Meta.source_ip
+capacity: 10
+leakspeed: 30s
+blackhole: 5m
+labels:
+  service: http
+  behavior: "http:bruteforce"
+  label: "Forge login bruteforce"
+  confidence: 3
+  spoofable: 0
+  classification:
+    - attack.T1110
+  remediation: true

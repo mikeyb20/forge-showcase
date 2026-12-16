@@ -1,0 +1,102 @@
+# Pangolin blueprint: the one public Forge resource (Gate B, deploy/pangolin/README.md step 5).
+# Paste it in the Pangolin dashboard under Settings > Blueprints (a one-off apply).
+# Keys follow docs.pangolin.net/manage/blueprints (checked 2026-12-13); nothing else is set
+# here on purpose. Replace the two placeholders first:
+#   forge.example.com  your public Forge hostname
+#   homebox          the Identifier shown on the site's page in Pangolin (step 4)
+#
+# Traffic: guest -> Traefik on the VPS (TLS ends there) -> WireGuard -> Newt on homebox
+# -> Forge on 127.0.0.1:8080. Forge keeps its own login, so Pangolin's login wall is off.
+#
+# Rules run top to bottom; the first match wins. Paths are matched one /segment at a time
+# and "*" covers the rest. "deny" = blocked at the VPS, Forge never sees the request.
+# /kiwix stays blocked so a ZIM's HTML can never run on the Forge origin (audit A-3).
+# What stays tailnet-only (Michael's default picks, 2026-12-13): admin pages and APIs, invites
+# (except checking a code at signup), API tokens, the Assistant, the Library and /kiwix, the
+# phone APK downloads, /readyz and /api/health. All of it still works on the ts.net address.
+# scripts/hosting/edge-check.sh proves every rule from outside after each change.
+
+public-resources:
+  forge-public:
+    name: Forge (public)
+    mode: http
+    full-domain: forge.example.com
+    auth:
+      sso-enabled: false
+    # Audit A-18: the guest's own X-Forwarded-Proto must never reach Forge (it decides the
+    # Secure cookie flag). Setting it here overwrites whatever the client sent. The client IP
+    # needs nothing: Traefik appends the real address last and Forge reads the last entry.
+    # README step 5 proves both with spoofed headers.
+    request-headers:
+      - name: X-Forwarded-Proto
+        value: https
+    targets:
+      - site: homebox
+        hostname: 127.0.0.1
+        port: 8080
+        method: http
+    rules:
+      # Signup with an invite code checks the code here; keep it reachable.
+      - action: allow
+        match: path
+        value: /api/v1/invites/validate
+      # Admin APIs and pages.
+      - action: deny
+        match: path
+        value: /api/v1/admin
+      - action: deny
+        match: path
+        value: /api/v1/admin/*
+      - action: deny
+        match: path
+        value: /api/v1/invites
+      - action: deny
+        match: path
+        value: /api/v1/invites/*
+      # Personal API tokens (Claude, automations) are made and used on the tailnet.
+      - action: deny
+        match: path
+        value: /api/v1/tokens
+      - action: deny
+        match: path
+        value: /api/v1/tokens/*
+      # Assistant: tailnet-only first (it spends API credit and can see the storage map).
+      - action: deny
+        match: path
+        value: /api/v1/assistant
+      - action: deny
+        match: path
+        value: /api/v1/assistant/*
+      - action: deny
+        match: path
+        value: /assistant
+      - action: deny
+        match: path
+        value: /assistant/*
+      # Offline library.
+      - action: deny
+        match: path
+        value: /library
+      - action: deny
+        match: path
+        value: /library/*
+      - action: deny
+        match: path
+        value: /kiwix
+      - action: deny
+        match: path
+        value: /kiwix/*
+      # Phone APK builds.
+      - action: deny
+        match: path
+        value: /downloads
+      - action: deny
+        match: path
+        value: /downloads/*
+      # Health and readiness probes (database state). Newt and the watchdog check locally.
+      - action: deny
+        match: path
+        value: /readyz
+      - action: deny
+        match: path
+        value: /api/health

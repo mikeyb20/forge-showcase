@@ -1,0 +1,11 @@
+[Unit]
+Description=Copy offline library and models to the backup drive nightly
+
+[Timer]
+# After forge-backup (03:30) so the two don't fight over the backup drive.
+OnCalendar=*-*-* 04:30:00
+RandomizedDelaySec=15m
+Persistent=true
+
+[Install]
+WantedBy=timers.target
